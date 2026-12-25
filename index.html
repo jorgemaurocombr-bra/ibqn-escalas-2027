@@ -81,6 +81,21 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .app{max-width:1120px;margin:auto;min-height:100vh;background:var(--bg)}
 header{background:var(--header-grad);color:#fff;padding:24px 22px 26px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+
+.logo-3d{width:64px;height:64px;border-radius:18px;background:linear-gradient(155deg,#ffffff 0%,#eef5ff 62%,#d7e6fb 100%);display:grid;place-items:center;flex-shrink:0;position:relative;box-shadow:0 14px 28px rgba(4,12,28,.45),0 4px 10px rgba(4,12,28,.28),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 6px rgba(16,44,89,.18);transform:perspective(520px) rotateX(6deg) rotateY(-8deg);transition:transform .25s ease,box-shadow .25s ease}
+.logo-3d:hover{transform:perspective(520px) rotateX(0deg) rotateY(0deg) translateY(-2px);box-shadow:0 18px 34px rgba(4,12,28,.52),0 6px 14px rgba(4,12,28,.3),inset 0 2px 0 rgba(255,255,255,.98)}
+.logo-3d svg{width:54px;height:54px;display:block;filter:drop-shadow(0 4px 5px rgba(16,44,89,.34))}
+.brand-3d-shadow{font-size:16px;font-weight:900;letter-spacing:.3px;color:#ffffff;text-shadow:0 3px 8px rgba(4,12,28,.58),0 1px 2px rgba(0,0,0,.45)}
+.brand-sub-shadow{font-size:11.5px;letter-spacing:1.4px;color:#dceaff;font-weight:700;text-shadow:0 2px 6px rgba(4,12,28,.52)}
+
+
+.badge.media{background:#0ea5e922;color:#0284c7}
+[data-theme="dark"] .badge.media{color:#38bdf8}
+.role-cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){.role-cols.three{grid-template-columns:1fr}}
+.media-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--white);margin-bottom:8px;box-shadow:var(--shadow-sm)}
+.media-social-note{font-size:11.5px;color:var(--muted)}
+
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff12,transparent 55%);pointer-events:none}
 .headrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
 .logo{width:48px;height:48px;border-radius:14px;background:#fff;color:#102c59;display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:-1px;flex-shrink:0;box-shadow:0 6px 16px #07142938}
@@ -326,10 +341,63 @@ body.member-only-mode #tabMember{flex:0 1 320px}
 <div class="app">
   <header>
     <div class="headrow">
-      <div class="logo">IB</div>
+<div class="logo-3d" aria-label="Igreja Batista Quinze de Novembro" title="Igreja Batista Quinze de Novembro">
+        <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="churchWallLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2966b8"/>
+              <stop offset="100%" stop-color="#14366b"/>
+            </linearGradient>
+            <linearGradient id="churchWallRight" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#194380"/>
+              <stop offset="100%" stop-color="#0b1f42"/>
+            </linearGradient>
+            <linearGradient id="churchRoof" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5da2f2"/>
+              <stop offset="100%" stop-color="#1e5399"/>
+            </linearGradient>
+            <linearGradient id="churchGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff4b8"/>
+              <stop offset="100%" stop-color="#f6c445"/>
+            </linearGradient>
+            <filter id="groundShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="4.5"/>
+            </filter>
+          </defs>
+          <!-- Sombra projetada no chão -->
+          <ellipse cx="64" cy="103" rx="38" ry="8" fill="#091a36" opacity="0.34" filter="url(#groundShadow)"/>
+          <!-- Corpo lateral direito (profundidade 3D) -->
+          <polygon points="74,56 98,66 98,97 74,97" fill="url(#churchWallRight)"/>
+          <polygon points="74,56 98,66 86,47 64,41" fill="#133263"/>
+          <!-- Corpo frontal esquerdo -->
+          <rect x="26" y="58" width="48" height="39" rx="3" fill="url(#churchWallLeft)"/>
+          <!-- Telhado frontal 3D -->
+          <polygon points="22,60 50,37 78,60" fill="url(#churchRoof)"/>
+          <!-- Torre central com profundidade -->
+          <polygon points="43,34 57,34 57,97 43,97" fill="#2158a3"/>
+          <polygon points="57,34 66,38 66,97 57,97" fill="#102c59"/>
+          <!-- Pináculo / telhado da torre -->
+          <polygon points="40,35 50,15 60,35" fill="url(#churchRoof)"/>
+          <polygon points="50,15 60,35 67,38" fill="#153970"/>
+          <!-- Cruz 3D no topo -->
+          <rect x="48.2" y="5" width="3.6" height="13" rx="1.2" fill="url(#churchGlow)"/>
+          <rect x="44.8" y="8.2" width="10.4" height="3.4" rx="1.2" fill="url(#churchGlow)"/>
+          <!-- Rosácea iluminada -->
+          <circle cx="50" cy="46" r="4.8" fill="url(#churchGlow)" stroke="#102c59" stroke-width="1.2"/>
+          <!-- Janelas laterais -->
+          <rect x="80" y="71" width="5" height="11" rx="2.5" fill="#ffd966" opacity="0.9"/>
+          <rect x="89" y="74" width="5" height="10" rx="2.5" fill="#ffd966" opacity="0.72"/>
+          <rect x="32" y="70" width="6" height="12" rx="3" fill="#ffd966" opacity="0.88"/>
+          <!-- Porta principal em arco -->
+          <path d="M44,97 L44,78 A6,6 0 0,1 56,78 L56,97 Z" fill="#0c2247"/>
+          <path d="M46,97 L46,79 A4,4 0 0,1 54,79 L54,97 Z" fill="#f5c242" opacity="0.85"/>
+          <!-- Degraus -->
+          <rect x="22" y="97" width="76" height="3.5" rx="1.5" fill="#c7dbf7"/>
+        </svg>
+      </div>
       <div>
-        <div style="font-weight:850;font-size:16px">IBQN</div>
-        <div class="brand">MINISTÉRIO DE LOUVOR</div>
+        <div class="brand-3d-shadow">Igreja Batista Quinze de Novembro</div>
+        <div class="brand-sub-shadow">IBQN · MINISTÉRIO DE LOUVOR</div>
       </div>
       <div class="head-actions">
         <button class="theme-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">🌙 Escuro</button>
@@ -399,6 +467,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <option>Vocal</option>
           <option>Instrumental</option>
           <option>Vocal e instrumental</option>
+          <option>Mídia</option>
         </select>
       </div>
       <div class="field" id="voiceField">
@@ -423,6 +492,14 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <label class="checkline"><input type="checkbox" name="instrument" value="Piano"> Piano</label>
           <label class="checkline"><input type="checkbox" name="instrument" value="Bateria"> Bateria</label>
           <label class="checkline"><input type="checkbox" name="instrument" value="Percussão"> Percussão</label>
+        </div>
+      </div>
+      <div class="field" id="mediaRolesField">
+        <label>Funções na Mídia (selecione as aplicáveis)</label>
+        <div class="grid3">
+          <label class="checkline"><input type="checkbox" name="mediaRole" value="Transmissão"> Transmissão</label>
+          <label class="checkline"><input type="checkbox" name="mediaRole" value="Projeção"> Projeção</label>
+          <label class="checkline"><input type="checkbox" name="mediaRole" value="Redes Sociais"> Redes Sociais</label>
         </div>
       </div>
       <div class="field"><label for="regOther">Outros instrumentos</label><input id="regOther" placeholder="Especifique, se houver"></div>
@@ -600,6 +677,19 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <label id="previewLabel">Prévia ao vivo da escala</label>
           <div id="schedAllocatedPreview" class="role-cols"></div>
         </div>
+        <div class="field" style="margin-top:12px" id="mediaConfigBox">
+          <div class="media-toggle-row">
+            <div>
+              <strong style="font-size:12.5px;color:var(--navy)">Equipe de Mídia neste culto</strong>
+              <div class="media-social-note">Transmissão e Projeção atuam em todos os cultos; <strong>Redes Sociais</strong> é opcional.</div>
+            </div>
+            <label class="checkline" style="font-weight:700">
+              <input type="checkbox" id="draftIncludeSocialMedia" checked onchange="toggleDraftSocialMedia(this.checked)">
+              Incluir Redes Sociais neste culto
+            </label>
+          </div>
+          <div id="schedMediaPreview" class="role-cols three"></div>
+        </div>
 
         <!-- MÚSICAS DO CULTO (1 CLIQUE) -->
         <div class="rep-section">
@@ -726,6 +816,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
             <option value="Vocal">Vocal</option>
             <option value="Instrumental">Instrumental</option>
             <option value="Vocal e instrumental">Vocal e instrumental</option>
+            <option value="Mídia">Mídia</option>
           </select>
         </div>
       </div>
@@ -747,6 +838,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <option>Vocal</option>
           <option>Instrumental</option>
           <option>Vocal e instrumental</option>
+          <option>Mídia</option>
         </select>
       </div>
       <div class="tablewrap" style="margin-top:12px">
@@ -762,7 +854,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
     </div>
   </main>
 
-  <div class="footer">IGREJA BATISTA QUINZE DE NOVEMBRO · IBQN<br>Versão Auth v19 (Produção) — turno de domingo (Manhã/Noite), accordion exclusivo, WhatsApp administrativo e backup JSON.</div>
+  <div class="footer">IGREJA BATISTA QUINZE DE NOVEMBRO · IBQN<br>Versão Auth v19.2 (Produção) — equipes de Louvor e Mídia (Transmissão, Projeção e Redes Sociais opcionais).</div>
 </div>
 
 <!-- MODAL DE CONFIRMAÇÃO -->
@@ -823,6 +915,9 @@ const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Ago
 const weekDays=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
 const VOCAL_ROLES=['Soprano','Contralto','Tenor','Barítono','Baixo','Vocal / Apoio'];
 const INST_ROLES=['Violão','Guitarra','Contrabaixo','Teclado','Piano','Bateria','Percussão'];
+const MEDIA_CORE_ROLES=['Transmissão','Projeção'];
+const MEDIA_SOCIAL_ROLE='Redes Sociais';
+const MEDIA_ROLES=[...MEDIA_CORE_ROLES,MEDIA_SOCIAL_ROLE];
 const key='ibqn_escalas_2027_auth_v18';
 const LEGACY_KEYS=['ibqn_escalas_2027_auth_v18','ibqn_escalas_2027_demo_v13','ibqn_escalas_2027_demo_v11','ibqn_escalas_2027_demo_v10','ibqn_escalas_2027_demo_v9'];
 const DB_KEY='ibqn_participacoes_db_v1';
@@ -900,7 +995,7 @@ function storageSet(k,v){
   memoryStorage[k]=String(v);
 }
 
-let state, activeMember=null, openMemberScheduleId=null, openRehearsalScheduleId=null, pending={}, activeServiceId=null, editingScheduleId=null, editingSpecialId=null, editingSongId=null, draftAllocations=[], draftAttendance={}, draftRepertoire={morning:[],night:[],single:[]}, draftExecutedSongs={morning:{},night:{},single:{}}, sundaySongShift='morning', confirmCallback=null;
+let state, activeMember=null, openMemberScheduleId=null, openRehearsalScheduleId=null, pending={}, activeServiceId=null, editingScheduleId=null, editingSpecialId=null, editingSongId=null, draftAllocations=[], draftIncludeSocialMedia=true, draftAttendance={}, draftRepertoire={morning:[],night:[],single:[]}, draftExecutedSongs={morning:{},night:{},single:{}}, sundaySongShift='morning', confirmCallback=null;
 
 function triggerHapticFeedback(el,duration=12){
   if(el&&el.classList){
@@ -1029,7 +1124,10 @@ function normalizeState(rawObj){
   s.schedules=s.schedules.map(sc=>{
     const rep=sc.repertoire||{};
     const normRep={morning:Array.isArray(rep.morning)?[...rep.morning]:[],night:Array.isArray(rep.night)?[...rep.night]:[],single:Array.isArray(rep.single)?[...rep.single]:[]};
-    return {...sc,allocations:Array.isArray(sc.allocations)?sc.allocations.map(a=>({code:a.code,role:a.role})):[],attendance:normalizeAttendanceMap(sc.attendance,sc.fulfilledMembers),repertoire:normRep,executedSongs:normalizeExecutedSongs(sc.executedSongs,normRep)};
+    const allocs=Array.isArray(sc.allocations)?sc.allocations.map(a=>({code:a.code,role:a.role})):[];
+    const hasSocial=allocs.some(a=>a.role===MEDIA_SOCIAL_ROLE);
+    const includeSocialMedia=typeof sc.includeSocialMedia==='boolean'?sc.includeSocialMedia:hasSocial;
+    return {...sc,includeSocialMedia,allocations:allocs,attendance:normalizeAttendanceMap(sc.attendance,sc.fulfilledMembers),repertoire:normRep,executedSongs:normalizeExecutedSongs(sc.executedSongs,normRep)};
   });
   if(!Array.isArray(s.specialServices))s.specialServices=[];
   if(!Array.isArray(s.songs)||!s.songs.length)s.songs=seedSongs();
@@ -1230,13 +1328,19 @@ function clearForm(){
   document.getElementById('regCity').value='Nilópolis';document.getElementById('regArea').value='Vocal';document.getElementById('regVoice').value='';
   document.querySelectorAll('[name=instrument]').forEach(x=>x.checked=false);toggleVoice();
 }
-function toggleVoice(){document.getElementById('voiceField').classList.toggle('hidden',document.getElementById('regArea').value==='Instrumental');}
+function toggleVoice(){
+  const area=document.getElementById('regArea').value;
+  document.getElementById('voiceField').classList.toggle('hidden',area==='Instrumental'||area==='Mídia');
+  const mf=document.getElementById('mediaRolesField');
+  if(mf)mf.classList.toggle('hidden',area!=='Mídia');
+}
 function saveMember(){
   const name=document.getElementById('regName').value.trim(),phone=document.getElementById('regPhone').value.trim();
   if(!name||!phone){toast('Informe nome completo e telefone.');return;}
   const nextNum=Math.max(0,...state.members.map(m=>Number(String(m.code).split('-').pop())||0))+1;
   const code=activeMember?activeMember.code:'IBQN-2027-'+String(nextNum).padStart(3,'0');
-  const m={code,name,phone,email:document.getElementById('regEmail').value.trim(),birth:document.getElementById('regBirth').value,area:document.getElementById('regArea').value,voice:document.getElementById('regVoice').value,instruments:[...document.querySelectorAll('[name=instrument]:checked')].map(x=>x.value),other:document.getElementById('regOther').value.trim(),address:{street:document.getElementById('regStreet').value.trim(),number:document.getElementById('regNumber').value.trim(),complement:document.getElementById('regComplement').value.trim(),district:document.getElementById('regDistrict').value.trim(),city:document.getElementById('regCity').value.trim()||'Nilópolis',zip:document.getElementById('regZip').value.trim()}};
+  const mediaRoles=[...document.querySelectorAll('[name=mediaRole]:checked')].map(x=>x.value);
+  const m={code,name,phone,email:document.getElementById('regEmail').value.trim(),birth:document.getElementById('regBirth').value,area:document.getElementById('regArea').value,voice:document.getElementById('regVoice').value,instruments:[...document.querySelectorAll('[name=instrument]:checked')].map(x=>x.value),mediaRoles,other:document.getElementById('regOther').value.trim(),address:{street:document.getElementById('regStreet').value.trim(),number:document.getElementById('regNumber').value.trim(),complement:document.getElementById('regComplement').value.trim(),district:document.getElementById('regDistrict').value.trim(),city:document.getElementById('regCity').value.trim()||'Nilópolis',zip:document.getElementById('regZip').value.trim()}};
   const i=state.members.findIndex(x=>x.code===code);if(i>=0)state.members[i]=m;else state.members.push(m);
   activeMember=m;persist();toast('Cadastro salvo. Seu código é '+code);showDashboard();
 }
@@ -1260,7 +1364,9 @@ function editMember(){
   document.getElementById('regArea').value=m.area||'Vocal';document.getElementById('regVoice').value=m.voice||'';
   const a=m.address||{};
   document.getElementById('regStreet').value=a.street||'';document.getElementById('regNumber').value=a.number||'';document.getElementById('regComplement').value=a.complement||'';document.getElementById('regDistrict').value=a.district||'';document.getElementById('regCity').value=a.city||'Nilópolis';document.getElementById('regZip').value=a.zip||'';
-  document.querySelectorAll('[name=instrument]').forEach(x=>x.checked=(m.instruments||[]).includes(x.value));toggleVoice();
+  document.querySelectorAll('[name=instrument]').forEach(x=>x.checked=(m.instruments||[]).includes(x.value));
+  document.querySelectorAll('[name=mediaRole]').forEach(x=>x.checked=(m.mediaRoles||[]).includes(x.value));
+  toggleVoice();
 }
 function logoutMember(){activeMember=null;openMemberScheduleId=null;pending={};document.getElementById('memberCode').value='';showMemberHome();}
 function fillMonthSelect(id){const el=document.getElementById(id);if(el)el.innerHTML=months.map(m=>`<option>${m}</option>`).join('');}
@@ -1339,12 +1445,18 @@ function getMonthNameFromISO(iso){if(!iso)return '';return months[Number(iso.spl
 function getMemberByCode(code){return state.members.find(x=>x.code===code);}
 function getAvailabilityStatus(code,serviceId){return (!code||!serviceId)?'':(state.answers[`${code}|${serviceId}`]||'');}
 function availBadgeSimple(st){const cls=st==='Disponível'?'avail':st==='Talvez'?'maybe':st==='Indisponível'?'unavail':'none';return `<span class="badge ${cls}">${st||'Não respondeu'}</span>`;}
-function isVocalRole(role){return VOCAL_ROLES.includes(role)||String(role||'').toLowerCase().includes('vocal');}
+function isMediaRole(role){return MEDIA_ROLES.includes(role)||['transmissão','transmissao','projeção','projecao','redes sociais','mídia','midia'].includes(String(role||'').toLowerCase());}
+function isVocalRole(role){if(isMediaRole(role))return false;return VOCAL_ROLES.includes(role)||String(role||'').toLowerCase().includes('vocal');}
 function isCurrentBuilderLocked(){if(!editingScheduleId)return false;const s=state.schedules.find(x=>x.id===editingScheduleId);return Boolean(s&&s.status==='published');}
 function countSongsInSchedule(rep,svc){if(!rep)return 0;return isSundayService(svc)?(rep.morning||[]).length+(rep.night||[]).length:(rep.single||[]).length;}
 function countMemberMonthSchedules(code,monthName){const mIdx=months.indexOf(monthName);if(mIdx<0)return 0;const prefix=`2027-${String(mIdx+1).padStart(2,'0')}-`;return state.schedules.filter(s=>s.date&&s.date.startsWith(prefix)&&(s.allocations||[]).some(a=>a.code===code)).length;}
 function getMemberRoleOptions(m){
   const opts=[];
+  if(m.area==='Mídia'){
+    (m.mediaRoles||[]).forEach(r=>{if(!opts.some(o=>o.value===r))opts.push({group:'Mídia',value:r});});
+    MEDIA_ROLES.forEach(r=>{if(!opts.some(o=>o.value===r))opts.push({group:'Mídia',value:r});});
+    return opts;
+  }
   if(m.area==='Vocal'||m.area==='Vocal e instrumental'){if(m.voice&&m.voice!=='Não sei informar')opts.push({group:'Vocal',value:m.voice});VOCAL_ROLES.forEach(v=>{if(!opts.some(o=>o.value===v))opts.push({group:'Vocal',value:v});});}
   if(m.area==='Instrumental'||m.area==='Vocal e instrumental'){(m.instruments||[]).forEach(i=>{if(!opts.some(o=>o.value===i))opts.push({group:'Instrumental',value:i});});INST_ROLES.forEach(i=>{if(!opts.some(o=>o.value===i))opts.push({group:'Instrumental',value:i});});if(m.other&&!opts.some(o=>o.value===m.other))opts.push({group:'Instrumental',value:m.other});}
   if(!opts.length)opts.push({group:'Vocal',value:'Vocal / Apoio'});return opts;
@@ -1369,11 +1481,11 @@ function renderServicesGrid(){
   if(!services.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Nenhum culto encontrado para o filtro selecionado.</div>';return;}
   el.innerHTML=services.map(svc=>{
     const existing=state.schedules.find(s=>s.serviceId===svc.id),allocs=existing?(existing.allocations||[]):[];
-    const vCount=allocs.filter(a=>isVocalRole(a.role)).length,iCount=allocs.filter(a=>!isVocalRole(a.role)).length,songCount=existing?countSongsInSchedule(existing.repertoire,svc):0,unavailInSched=existing?countUnavailableInSchedule(svc.id,allocs):0;
+    const vCount=allocs.filter(a=>isVocalRole(a.role)).length,iCount=allocs.filter(a=>!isVocalRole(a.role)&&!isMediaRole(a.role)).length,mCount=allocs.filter(a=>isMediaRole(a.role)).length,songCount=existing?countSongsInSchedule(existing.repertoire,svc):0,unavailInSched=existing?countUnavailableInSchedule(svc.id,allocs):0;
     let statusClass='is-empty',badgeHtml='<span class="badge closed">Em aberto</span>';
     if(existing){if(existing.status==='published'){statusClass='is-pub';badgeHtml='<span class="badge open">Publicada</span>';}else{statusClass='is-draft';badgeHtml='<span class="badge warn">Rascunho</span>';}}
     const availCount=state.members.filter(m=>getAvailabilityStatus(m.code,svc.id)==='Disponível').length,isSpec=svc.type==='special';
-    return `<div class="open-slot-card ${statusClass}"><div class="open-slot-head"><div><div class="open-slot-title">${formatDateBR(svc.date)} · ${getDayOfWeekName(svc.date)}</div><div class="open-slot-name">${esc(svc.name)}</div><div class="open-slot-sub">${esc(svc.timeLabel)}</div></div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span>${badgeHtml}</div></div><div class="coverage-row"><span class="cov-pill ${vCount>0?'vocal':'zero'}">Vocais: ${vCount}</span><span class="cov-pill ${iCount>0?'inst':'zero'}">Instrumentos: ${iCount}</span><span class="cov-pill ${songCount>0?'song':'zero'}">Músicas: ${songCount}</span>${unavailInSched>0?`<span class="cov-pill warn">⚠️ ${unavailInSched} indisponível</span>`:''}</div><div class="muted" style="font-size:12px">${availCount} integrante(s) disponível(is)</div><div class="card-actions"><button class="btn small ${existing?'secondary':'outline'}" onclick="${existing?`editSchedule('${existing.id}')`:`openServiceForSchedule('${svc.id}')`}">${existing?(existing.status==='published'?'Visualizar (travada)':'Editar rascunho'):'Abrir / Montar escala'}</button>${existing?`<button class="btn small rehearsal" onclick="openRehearsal('${existing.id}')">🎸 Modo Ensaio</button>`:''}${isSpec?`<button class="btn small secondary" onclick="editSpecialService('${svc.id}')">Editar culto</button><button class="btn small danger" onclick="askDeleteSpecialService('${svc.id}')">Excluir</button>`:''}</div></div>`;
+    return `<div class="open-slot-card ${statusClass}"><div class="open-slot-head"><div><div class="open-slot-title">${formatDateBR(svc.date)} · ${getDayOfWeekName(svc.date)}</div><div class="open-slot-name">${esc(svc.name)}</div><div class="open-slot-sub">${esc(svc.timeLabel)}</div></div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span>${badgeHtml}</div></div><div class="coverage-row"><span class="cov-pill ${vCount>0?'vocal':'zero'}">Vocais: ${vCount}</span><span class="cov-pill ${iCount>0?'inst':'zero'}">Instrumentos: ${iCount}</span><span class="cov-pill ${mCount>0?'vocal':'zero'}">Mídia: ${mCount}</span><span class="cov-pill ${songCount>0?'song':'zero'}">Músicas: ${songCount}</span>${unavailInSched>0?`<span class="cov-pill warn">⚠️ ${unavailInSched} indisponível</span>`:''}</div><div class="muted" style="font-size:12px">${availCount} integrante(s) disponível(is)</div><div class="card-actions"><button class="btn small ${existing?'secondary':'outline'}" onclick="${existing?`editSchedule('${existing.id}')`:`openServiceForSchedule('${svc.id}')`}">${existing?(existing.status==='published'?'Visualizar (travada)':'Editar rascunho'):'Abrir / Montar escala'}</button>${existing?`<button class="btn small rehearsal" onclick="openRehearsal('${existing.id}')">🎸 Modo Ensaio</button>`:''}${isSpec?`<button class="btn small secondary" onclick="editSpecialService('${svc.id}')">Editar culto</button><button class="btn small danger" onclick="askDeleteSpecialService('${svc.id}')">Excluir</button>`:''}</div></div>`;
   }).join('');
 }
 
@@ -1386,7 +1498,7 @@ function switchBuilderService(serviceId){if(!serviceId||serviceId===activeServic
 
 function openServiceForSchedule(serviceId){
   const svc=getServiceById(serviceId);if(!svc)return;
-  activeServiceId=serviceId;editingScheduleId=null;draftAllocations=[];draftAttendance={};draftRepertoire={morning:[],night:[],single:[]};draftExecutedSongs={morning:{},night:{},single:{}};sundaySongShift='morning';
+  activeServiceId=serviceId;editingScheduleId=null;draftAllocations=[];draftIncludeSocialMedia=true;draftAttendance={};draftRepertoire={morning:[],night:[],single:[]};draftExecutedSongs={morning:{},night:{},single:{}};sundaySongShift='morning';
   document.getElementById('schedObs').value='';document.getElementById('schedAvailFilter').value='all';document.getElementById('pickerSearch').value='';document.getElementById('builderRepAlertBanner').classList.add('hidden');
   document.getElementById('scheduleBuilderBox').classList.remove('hidden');
   populateQuickServiceSwitch();renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();renderRepertoireBuilder();
@@ -1396,6 +1508,7 @@ function editSchedule(id){
   const s=state.schedules.find(x=>x.id===id);if(!s)return;
   activeServiceId=s.serviceId;editingScheduleId=id;
   draftAllocations=(s.allocations||[]).map(a=>({code:a.code,role:a.role}));
+  draftIncludeSocialMedia=typeof s.includeSocialMedia==='boolean'?s.includeSocialMedia:draftAllocations.some(a=>a.role===MEDIA_SOCIAL_ROLE);
   draftAttendance=normalizeAttendanceMap(s.attendance,s.fulfilledMembers);
   const rep=s.repertoire||{};draftRepertoire={morning:[...(rep.morning||[])],night:[...(rep.night||[])],single:[...(rep.single||[])]};
   draftExecutedSongs=normalizeExecutedSongs(s.executedSongs,draftRepertoire);
@@ -1495,11 +1608,32 @@ function renderScheduleMembersAllocator(){
     return `<div class="alloc-row ${st==='Indisponível'?'is-unavail':''} ${hasConflict?'has-conflict':''}"><div class="alloc-info"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>${esc(m.name)}</strong>${availBadgeSimple(st)}<span class="badge">${monthCount} no mês</span>${cBadge}</div><div class="muted" style="font-size:11.5px;margin-top:2px">${esc(m.code)} · ${esc(m.area)}</div></div><div class="alloc-controls"><select id="roleSel_${esc(m.code)}" ${locked?'disabled':''}>${optHtml}</select><button class="btn small" onclick="addAllocation('${esc(m.code)}')" ${locked?'disabled':''}>+ Adicionar</button></div></div>`;
   }).join(''):'<div class="empty" style="padding:14px">Nenhum integrante corresponde ao filtro.</div>';
 }
+function toggleDraftSocialMedia(checked){
+  if(isCurrentBuilderLocked()){toast('Escala publicada. Reverta para rascunho para alterar.','warn');renderAllocatedPreview();return;}
+  draftIncludeSocialMedia=Boolean(checked);
+  if(!draftIncludeSocialMedia)draftAllocations=draftAllocations.filter(a=>a.role!==MEDIA_SOCIAL_ROLE);
+  renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();
+}
 function renderAllocatedPreview(){
   const el=document.getElementById('schedAllocatedPreview');if(!el)return;
-  const locked=isCurrentBuilderLocked(),vocals=draftAllocations.filter(a=>isVocalRole(a.role)),insts=draftAllocations.filter(a=>!isVocalRole(a.role));
+  const locked=isCurrentBuilderLocked();
+  const vocals=draftAllocations.filter(a=>isVocalRole(a.role));
+  const insts=draftAllocations.filter(a=>!isVocalRole(a.role)&&!isMediaRole(a.role));
+  const mediaAll=draftAllocations.filter(a=>isMediaRole(a.role));
   const fmt=arr=>arr.length?arr.map(a=>{const m=getMemberByCode(a.code),isDup=getMemberConflicts(a.code).length>1,rec=draftAttendance[`${a.code}:${a.role}`]||{answer:''};return `<div class="role-item"><div class="role-item-top"><div><span class="role-tag">${esc(a.role)}</span>${esc(m?m.name:a.code)}${isDup?'<span class="badge warn" style="margin-left:4px">2+ funções</span>':''}</div><button class="remove-x" onclick="removeAllocation('${esc(a.code)}','${esc(a.role)}')" ${locked?'disabled':''}>Remover</button></div>${renderAttendanceControlsHTML(a.code,a.role,rec,{isDraft:true})}</div>`;}).join(''):'<div class="muted" style="font-size:12px">Ninguém alocado.</div>';
   el.innerHTML=`<div class="role-box"><div class="role-box-title">Equipe Vocal (${vocals.length})</div>${fmt(vocals)}</div><div class="role-box"><div class="role-box-title">Equipe Instrumental (${insts.length})</div>${fmt(insts)}</div>`;
+  const mEl=document.getElementById('schedMediaPreview');
+  const chk=document.getElementById('draftIncludeSocialMedia');
+  if(chk){chk.checked=Boolean(draftIncludeSocialMedia);chk.disabled=locked;}
+  if(mEl){
+    const tx=mediaAll.filter(a=>a.role==='Transmissão');
+    const pj=mediaAll.filter(a=>a.role==='Projeção');
+    const sm=mediaAll.filter(a=>a.role===MEDIA_SOCIAL_ROLE);
+    const smBox=draftIncludeSocialMedia
+      ? `<div class="role-box"><div class="role-box-title">Redes Sociais (${sm.length})</div>${fmt(sm)}</div>`
+      : `<div class="role-box"><div class="role-box-title">Redes Sociais (Opcional)</div><div class="muted" style="font-size:12px">Desativado para este culto.</div></div>`;
+    mEl.innerHTML=`<div class="role-box"><div class="role-box-title">Transmissão (${tx.length})</div>${fmt(tx)}</div><div class="role-box"><div class="role-box-title">Projeção (${pj.length})</div>${fmt(pj)}</div>${smBox}`;
+  }
 }
 function saveSchedule(){
   if(isCurrentBuilderLocked()){toast('Reverta a escala para rascunho antes de salvar.','warn');return;}
@@ -1508,8 +1642,8 @@ function saveSchedule(){
   const obs=document.getElementById('schedObs').value.trim(),allocations=draftAllocations.map(a=>({code:a.code,role:a.role})),attendance={};
   allocations.forEach(a=>{const k=`${a.code}:${a.role}`,rec=draftAttendance[k]||{answer:''},ans=rec.answer==='S'||rec.answer==='N'?rec.answer:'';attendance[k]={answer:ans};});
   const repertoire={morning:[...draftRepertoire.morning],night:[...draftRepertoire.night],single:[...draftRepertoire.single]},executedSongs=normalizeExecutedSongs(draftExecutedSongs,repertoire);
-  if(editingScheduleId){const idx=state.schedules.findIndex(s=>s.id===editingScheduleId);if(idx>=0){state.schedules[idx]={...state.schedules[idx],serviceId:svc.id,date:svc.date,allocations,attendance,repertoire,executedSongs,obs};toast('Rascunho atualizado com sucesso.');}}
-  else{const newId='ESC-'+Date.now();state.schedules.push({id:newId,serviceId:svc.id,date:svc.date,allocations,attendance,repertoire,executedSongs,obs,status:'draft'});editingScheduleId=newId;toast('Escala salva como rascunho.');}
+  if(editingScheduleId){const idx=state.schedules.findIndex(s=>s.id===editingScheduleId);if(idx>=0){state.schedules[idx]={...state.schedules[idx],serviceId:svc.id,date:svc.date,includeSocialMedia:draftIncludeSocialMedia,allocations,attendance,repertoire,executedSongs,obs};toast('Rascunho atualizado com sucesso.');}}
+  else{const newId='ESC-'+Date.now();state.schedules.push({id:newId,serviceId:svc.id,date:svc.date,includeSocialMedia:draftIncludeSocialMedia,allocations,attendance,repertoire,executedSongs,obs,status:'draft'});editingScheduleId=newId;toast('Escala salva como rascunho.');}
   persist();populateQuickServiceSwitch();renderBuilderHeaderAndActions();renderServicesGrid();renderAdminSchedules();
 }
 function publishSchedule(id){
@@ -1525,9 +1659,16 @@ function askDeleteSchedule(id){openConfirm('Excluir escala','Tem certeza que des
 function sortSchedules(list){return [...list].sort((a,b)=>a.date.localeCompare(b.date));}
 function renderTeamColumnsHTML(allocs,options={}){
   const showAdmin=Boolean(options.isAdmin),scheduleId=options.scheduleId||'',att=options.attendance||{};
-  const vocals=allocs.filter(a=>isVocalRole(a.role)),insts=allocs.filter(a=>!isVocalRole(a.role));
+  const includeSocial=typeof options.includeSocialMedia==='boolean'?options.includeSocialMedia:allocs.some(a=>a.role===MEDIA_SOCIAL_ROLE);
+  const vocals=allocs.filter(a=>isVocalRole(a.role));
+  const insts=allocs.filter(a=>!isVocalRole(a.role)&&!isMediaRole(a.role));
+  const mediaAll=allocs.filter(a=>isMediaRole(a.role));
+  const tx=mediaAll.filter(a=>a.role==='Transmissão');
+  const pj=mediaAll.filter(a=>a.role==='Projeção');
+  const sm=mediaAll.filter(a=>a.role===MEDIA_SOCIAL_ROLE);
   const fmt=arr=>arr.length?arr.map(a=>{const m=getMemberByCode(a.code),rec=att[`${a.code}:${a.role}`]||{answer:''};return `<div class="role-item"><div class="role-item-top"><div><span class="role-tag">${esc(a.role)}</span>${esc(m?m.name:a.code)}</div></div>${showAdmin?renderAttendanceControlsHTML(a.code,a.role,rec,{isDraft:false,scheduleId}):''}</div>`;}).join(''):'<div class="muted" style="font-size:12px">Nenhum</div>';
-  return `<div class="role-cols"><div class="role-box"><div class="role-box-title">Equipe Vocal (${vocals.length})</div>${fmt(vocals)}</div><div class="role-box"><div class="role-box-title">Equipe Instrumental (${insts.length})</div>${fmt(insts)}</div></div>`;
+  const smCol=includeSocial?`<div class="role-box"><div class="role-box-title">Redes Sociais (${sm.length})</div>${fmt(sm)}</div>`:`<div class="role-box"><div class="role-box-title">Redes Sociais (Opcional)</div><div class="muted" style="font-size:12px">Não atua neste culto</div></div>`;
+  return `<div class="role-cols"><div class="role-box"><div class="role-box-title">Equipe Vocal (${vocals.length})</div>${fmt(vocals)}</div><div class="role-box"><div class="role-box-title">Equipe Instrumental (${insts.length})</div>${fmt(insts)}</div></div><div class="role-cols three" style="margin-top:8px"><div class="role-box"><div class="role-box-title">Mídia · Transmissão (${tx.length})</div>${fmt(tx)}</div><div class="role-box"><div class="role-box-title">Mídia · Projeção (${pj.length})</div>${fmt(pj)}</div>${smCol}</div>`;
 }
 
 /* ==================== REPERTÓRIO, EXCLUSÃO MÚTUA & ALERTA NO MÊS ==================== */
@@ -1677,7 +1818,12 @@ async function copyScheduleWhatsApp(id){
   const svc=getServiceById(s.serviceId),allocs=s.allocations||[];
   const vocals=allocs.filter(a=>isVocalRole(a.role)).map(a=>`• ${getMemberByCode(a.code)?.name||a.code} (${a.role})`);
   const insts=allocs.filter(a=>!isVocalRole(a.role)).map(a=>`• ${getMemberByCode(a.code)?.name||a.code} (${a.role})`);
-  const lines=[`🎵 *IBQN — Ministério de Louvor*`,`📅 *${svc?svc.name:'Culto'}* — ${formatDateBR(s.date)} (${getDayOfWeekName(s.date)})`,svc?.timeLabel?`⏰ Horário: ${svc.timeLabel}`:'','🎤 *Equipe Vocal:*',vocals.length?vocals.join('\n'):'• A definir','','🎸 *Equipe Instrumental:*',insts.length?insts.join('\n'):'• A definir'];
+  const tx=allocs.filter(a=>a.role==='Transmissão').map(a=>`• ${getMemberByCode(a.code)?.name||a.code}`);
+  const pj=allocs.filter(a=>a.role==='Projeção').map(a=>`• ${getMemberByCode(a.code)?.name||a.code}`);
+  const sm=allocs.filter(a=>a.role===MEDIA_SOCIAL_ROLE).map(a=>`• ${getMemberByCode(a.code)?.name||a.code}`);
+  const mediaLines=['🎥 *Equipe de Mídia:*','• Transmissão: '+(tx.length?tx.join(', ').replaceAll('• ',''):'A definir'),'• Projeção: '+(pj.length?pj.join(', ').replaceAll('• ',''):'A definir')];
+  if(s.includeSocialMedia||sm.length)mediaLines.push('• Redes Sociais: '+(sm.length?sm.join(', ').replaceAll('• ',''):'A definir'));
+  const lines=[`🎵 *IBQN — Ministério de Louvor*`,`📅 *${svc?svc.name:'Culto'}* — ${formatDateBR(s.date)} (${getDayOfWeekName(s.date)})`,svc?.timeLabel?`⏰ Horário: ${svc.timeLabel}`:'','🎤 *Equipe Vocal:*',vocals.length?vocals.join('\n'):'• A definir','','🎸 *Equipe Instrumental:*',insts.length?insts.join('\n'):'• A definir','',mediaLines.join('\n')];
   const rep=s.repertoire||{},fmtSong=(sid,i)=>{const sg=getSongById(sid);return sg?`${i+1}. ${sg.title}${sg.key?' ('+sg.key+')':''}${sg.artist?' - '+sg.artist:''}`:'';};
   if(isSundayService(svc)){const m=(rep.morning||[]).map(fmtSong).filter(Boolean),n=(rep.night||[]).map(fmtSong).filter(Boolean);if(m.length)lines.push('','🎼 *Repertório — Manhã (10h):*',m.join('\n'));if(n.length)lines.push('','🎼 *Repertório — Noite (19h):*',n.join('\n'));}
   else{const sg=(rep.single||[]).map(fmtSong).filter(Boolean);if(sg.length)lines.push('','🎼 *Repertório:*',sg.join('\n'));}
@@ -1715,7 +1861,7 @@ function renderMemberSchedules(){
   if(openMemberScheduleId&&!list.some(s=>s.id===openMemberScheduleId))openMemberScheduleId=null;
   el.innerHTML=list.map(s=>{
     const svc=getServiceById(s.serviceId),title=svc?`${svc.name} — ${formatDateBR(svc.date)} (${getDayOfWeekName(svc.date)})`:`Culto — ${formatDateBR(s.date)}`,isSpec=svc&&svc.type==='special',isOpen=openMemberScheduleId===s.id,myRoles=(s.allocations||[]).filter(a=>a.code===activeMember.code).map(a=>a.role);
-    return `<div class="member-sched-card ${isOpen?'is-open':''}"><button type="button" class="member-sched-summary" onclick="toggleMemberSchedule('${s.id}')" aria-expanded="${isOpen}"><div class="member-sched-summary-left"><div class="member-sched-summary-title">${esc(title)}</div><div class="member-sched-summary-meta">${svc?.timeLabel?`<span>⏰ ${esc(svc.timeLabel)}</span>`:''}${myRoles.length?`<span class="badge open">${esc(myRoles.join(' + '))}</span>`:''}<span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span></div></div><span class="member-sched-chevron" aria-hidden="true">▼</span></button>${isOpen?`<div class="member-sched-body">${myRoles.length?`<div class="my-role-banner">Sua função nesta escala: ${esc(myRoles.join(' + '))}</div>`:''}${renderTeamColumnsHTML(s.allocations||[],{isAdmin:false})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:false})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions"><button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Abrir Modo Ensaio</button></div></div>`:''}</div>`;
+    return `<div class="member-sched-card ${isOpen?'is-open':''}"><button type="button" class="member-sched-summary" onclick="toggleMemberSchedule('${s.id}')" aria-expanded="${isOpen}"><div class="member-sched-summary-left"><div class="member-sched-summary-title">${esc(title)}</div><div class="member-sched-summary-meta">${svc?.timeLabel?`<span>⏰ ${esc(svc.timeLabel)}</span>`:''}${myRoles.length?`<span class="badge open">${esc(myRoles.join(' + '))}</span>`:''}<span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span></div></div><span class="member-sched-chevron" aria-hidden="true">▼</span></button>${isOpen?`<div class="member-sched-body">${myRoles.length?`<div class="my-role-banner">Sua função nesta escala: ${esc(myRoles.join(' + '))}</div>`:''}${renderTeamColumnsHTML(s.allocations||[],{isAdmin:false,includeSocialMedia:s.includeSocialMedia})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:false})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions"><button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Abrir Modo Ensaio</button></div></div>`:''}</div>`;
   }).join('');
 }
 
@@ -1726,7 +1872,7 @@ function renderAdminSchedules(){
     const btns=isPub
       ? `<button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Modo Ensaio</button><button class="btn small whatsapp" onclick="copyScheduleWhatsApp('${s.id}')">📋 Copiar para WhatsApp</button><button class="btn small warn" onclick="revertSchedule('${s.id}')">Reverter para rascunho</button><button class="btn small danger" onclick="askDeleteSchedule('${s.id}')">Excluir</button>`
       : `<button class="btn small secondary" onclick="editSchedule('${s.id}')">Editar</button><button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Modo Ensaio</button><button class="btn small success" onclick="publishSchedule('${s.id}')" ${hasMembers?'':'disabled'}>Publicar</button><button class="btn small danger" onclick="askDeleteSchedule('${s.id}')">Excluir</button>`;
-    return `<div class="schedule-card"><div class="schedule-head"><div><div class="schedule-title">${esc(title)}</div>${svc?.timeLabel?`<div class="shift-pill">${esc(svc.timeLabel)}</div>`:''}</div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span><span class="badge ${isPub?'open':'warn'}">${isPub?'Publicada':'Rascunho'}</span></div></div>${renderTeamColumnsHTML(s.allocations||[],{isAdmin:true,scheduleId:s.id,attendance:s.attendance||{}})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:true})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions">${btns}</div></div>`;
+    return `<div class="schedule-card"><div class="schedule-head"><div><div class="schedule-title">${esc(title)}</div>${svc?.timeLabel?`<div class="shift-pill">${esc(svc.timeLabel)}</div>`:''}</div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span><span class="badge ${isPub?'open':'warn'}">${isPub?'Publicada':'Rascunho'}</span></div></div>${renderTeamColumnsHTML(s.allocations||[],{isAdmin:true,scheduleId:s.id,attendance:s.attendance||{},includeSocialMedia:s.includeSocialMedia})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:true})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions">${btns}</div></div>`;
   }).join('');
 }
 
@@ -1739,7 +1885,7 @@ function renderParticipationsSummary(){
 function renderMembersTable(){
   const area=document.getElementById('membersAreaFilter')?.value||'Todos',q=(document.getElementById('membersSearchInput')?.value||'').trim().toLowerCase();
   const list=state.members.filter(m=>{if(area!=='Todos'&&m.area!==area)return false;if(!q)return true;return [m.name,m.code,m.area,m.voice,...(m.instruments||[]),m.other].filter(Boolean).join(' ').toLowerCase().includes(q);});
-  document.getElementById('membersTable').innerHTML=list.length?list.map(m=>{const skills=[m.voice,...(m.instruments||[]),m.other].filter(Boolean);return `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.code)}</td><td>${esc(m.area)}</td><td>${esc(skills.join(' · ')||'—')}</td><td>${esc(m.phone)}</td></tr>`;}).join(''):'<tr><td colspan="5" class="empty">Nenhum integrante encontrado.</td></tr>';
+  document.getElementById('membersTable').innerHTML=list.length?list.map(m=>{const skills=[m.voice,...(m.instruments||[]),...(m.mediaRoles||[]),m.other].filter(Boolean);return `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.code)}</td><td>${esc(m.area)}</td><td>${esc(skills.join(' · ')||'—')}</td><td>${esc(m.phone)}</td></tr>`;}).join(''):'<tr><td colspan="5" class="empty">Nenhum integrante encontrado.</td></tr>';
 }
 function renderAdmin(){
   document.getElementById('monthAdminList').innerHTML=months.map(m=>`<div class="monthitem"><div><strong>${m}</strong><div class="muted">${state.open.includes(m)?'Recebendo respostas':'Bloqueado'}</div></div><button class="btn small ${state.open.includes(m)?'danger':'secondary'}" onclick="toggleMonth('${m}')">${state.open.includes(m)?'Fechar':'Liberar'}</button></div>`).join('');
