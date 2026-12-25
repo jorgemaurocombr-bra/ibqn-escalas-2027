@@ -323,8 +323,6 @@ code{background:var(--surface-3);padding:2px 6px;border-radius:6px}
 
 body.member-only-mode #tabAdmin,
 body.member-only-mode #adminArea,
-body.member-only-mode #v15PreviewPill,
-body.member-only-mode #v17PreviewPill,
 body.member-only-mode [data-area="admin"],
 body.member-only-mode button[onclick*="admin"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body.member-only-mode .tabs{justify-content:center}
@@ -367,7 +365,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <label for="memberCode">Seu código individual</label>
           <input id="memberCode" placeholder="Ex.: IBQN-2027-001">
         </div>
-        <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_auth_v18</strong> (com fallback seguro em memória).</div>
+        <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_final</strong> (com fallback seguro em memória).</div>
         <div class="actions">
           <button class="btn" onclick="enterMember()">Acessar minha área</button>
           <button class="btn secondary" onclick="showRegister()">Primeiro acesso / cadastro</button>
@@ -518,9 +516,9 @@ body.member-only-mode #tabMember{flex:0 1 320px}
           <h2>Painel administrativo</h2>
           <p class="muted">Gerencie integrantes, períodos, cultos regulares (Terça e Quinta às 20h) e especiais, repertório, escalas, presença S/N e relatórios.</p>
         </div>
-        <span class="badge open">Auth v19 · Produção</span>
+        <span class="badge open">Versão Final</span>
       </div>
-      <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_auth_v18</strong> (com fallback seguro em memória) e espelho em <code>ibqn_participacoes_db_v1</code>.</div>
+      <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_final</strong> (com fallback seguro em memória) e espelho em <code>ibqn_participacoes_db_v1</code>.</div>
       <div class="actions">
         <button class="btn small outline" onclick="exportBackupJSON()">💾 Exportar backup JSON</button>
         <button class="btn small whatsapp" onclick="copyMemberLink()">🔗 Copiar link do integrante (sem ADM)</button>
@@ -799,7 +797,7 @@ body.member-only-mode #tabMember{flex:0 1 320px}
   </main>
 
   <div class="footer" style="display:flex;flex-direction:column;align-items:center;gap:6px">
-    <div>IGREJA BATISTA QUINZE DE NOVEMBRO · IBQN<br>Versão Auth v19.2 (Produção) — equipes de Louvor e Mídia (Transmissão, Projeção e Redes Sociais opcionais).</div>
+    <div>IGREJA BATISTA QUINZE DE NOVEMBRO · IBQN<br>Versão Final — equipes de Louvor e Mídia (Transmissão, Projeção e Redes Sociais opcionais).</div>
   </div>
 </div>
 
@@ -863,7 +861,7 @@ const INST_ROLES=['Violão','Guitarra','Contrabaixo','Teclado','Piano','Bateria'
 const MEDIA_CORE_ROLES=['Transmissão','Projeção'];
 const MEDIA_SOCIAL_ROLE='Redes Sociais';
 const MEDIA_ROLES=[...MEDIA_CORE_ROLES,MEDIA_SOCIAL_ROLE];
-const key='ibqn_escalas_2027_auth_v18';
+const key='ibqn_escalas_2027_final';
 const DB_KEY='ibqn_participacoes_db_v1';
 const THEME_KEY='ibqn_theme_v1';
 
@@ -882,13 +880,9 @@ function applyMemberOnlyMode(){
   document.body.classList.toggle('member-only-mode', memberOnlyMode);
   const tabAdmin = document.getElementById('tabAdmin');
   const adminArea = document.getElementById('adminArea');
-  const pill15 = document.getElementById('v15PreviewPill');
-  const pill16 = document.getElementById('v17PreviewPill');
   if(memberOnlyMode){
     if(tabAdmin){ tabAdmin.style.display = 'none'; tabAdmin.setAttribute('hidden',''); }
     if(adminArea){ adminArea.style.display = 'none'; adminArea.setAttribute('hidden',''); }
-    if(pill15) pill15.style.display = 'none';
-    if(pill16) pill16.style.display = 'none';
     document.getElementById('memberArea')?.classList.remove('hidden');
     document.getElementById('tabMember')?.classList.add('active');
     if(!_memberAutoLoggedIn){
@@ -1335,7 +1329,7 @@ function saveAvailability(){
 function backDashboard(){pending={};showDashboard();}
 
 function exportBackupJSON(){
-  const payload={version:'ibqn_escalas_2027_auth_v19_prod',exportedAt:new Date().toISOString(),state};
+  const payload={version:'ibqn_escalas_2027_final',exportedAt:new Date().toISOString(),state};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;a.download='IBQN_backup_2027.json';a.click();URL.revokeObjectURL(url);toast('Backup JSON exportado.');
 }
@@ -1853,7 +1847,7 @@ function exportCSV(){
   Object.entries(state.answers).forEach(([k,v])=>{const [code,serviceId]=k.split('|'),svc=getServiceById(serviceId),mem=getMemberByCode(code);if(mem&&svc)rows.push([mem.name,code,mem.area,getMonthNameFromISO(svc.date),formatDateBR(svc.date),svc.name,svc.timeLabel,svc.type==='special'?'Especial':'Regular',v]);});
   downloadCSV(rows,'IBQN_disponibilidades_2027.csv');
 }
-function askResetDemo(){openConfirm('Limpar base de testes','Isso apagará todos os dados salvos no navegador e deixará integrantes, disponibilidades, cultos especiais e escalas vazios.',()=>{try{if(window.localStorage){['ibqn_escalas_2027_auth_v19','ibqn_escalas_2027_auth_v18','ibqn_escalas_2027_demo_v14','ibqn_escalas_2027_demo_v13','ibqn_escalas_2027_demo_v11','ibqn_escalas_2027_demo_v10','ibqn_escalas_2027_demo_v9','ibqn_participacoes_db_v1'].forEach(k=>window.localStorage.removeItem(k));}}catch(e){}state=seed();activeMember=null;openMemberScheduleId=null;openRehearsalScheduleId=null;pending={};closeBuilder();cancelSpecialServiceForm();cancelSongForm();persist();renderAdmin();showMemberHome();toast('Base zerada para testes.');},'Limpar tudo','danger');}
+function askResetDemo(){openConfirm('Limpar base de testes','Isso apagará todos os dados salvos no navegador e deixará integrantes, disponibilidades, cultos especiais e escalas vazios.',()=>{try{if(window.localStorage){['ibqn_escalas_2027_auth_v19','ibqn_escalas_2027_final','ibqn_escalas_2027_demo_v14','ibqn_escalas_2027_demo_v13','ibqn_escalas_2027_demo_v11','ibqn_escalas_2027_demo_v10','ibqn_escalas_2027_demo_v9','ibqn_participacoes_db_v1'].forEach(k=>window.localStorage.removeItem(k));}}catch(e){}state=seed();activeMember=null;openMemberScheduleId=null;openRehearsalScheduleId=null;pending={};closeBuilder();cancelSpecialServiceForm();cancelSongForm();persist();renderAdmin();showMemberHome();toast('Base zerada para testes.');},'Limpar tudo','danger');}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
 initTheme();
@@ -1881,9 +1875,6 @@ document.addEventListener('keydown', (e) => {
 });
 </script>
 
-<div id="v17PreviewPill" style="position:fixed;right:12px;bottom:12px;z-index:55;background:rgba(16,44,89,.92);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px;">
-  <span>Auth v19 · Prod</span>
-  <button type="button" onclick="askResetDemo()" style="border:0;background:#ffe600;color:#102c59;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;">Reset</button>
-</div>
+
 </body>
 </html>
