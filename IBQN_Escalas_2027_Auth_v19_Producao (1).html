@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBQN — Ministério de Louvor | Escalas 2027</title>
+<style>
+:root{
+  --navy:#102c59;
+  --blue:#245da8;
+  --blue2:#3679c9;
+  --pale:#eaf2fc;
+  --bg:#f4f7fb;
+  --ink:#17243a;
+  --muted:#68778d;
+  --line:#e1e8f1;
+  --green:#168354;
+  --red:#c34a4a;
+  --amber:#a96b12;
+  --purple:#6d28d9;
+  --white:#fff;
+  --surface-2:#f8fafc;
+  --surface-3:#edf2f8;
+  --card-soft:#fafcff;
+  --builder-bg:#f7faff;
+  --header-grad:linear-gradient(125deg,var(--navy),#1e4d89);
+  --shadow:0 8px 28px #17345b12;
+  --shadow-sm:0 2px 8px #17345b0d,0 1px 2px #17345b08;
+  --shadow-md:0 8px 24px #17345b14,0 2px 6px #17345b0b;
+  --shadow-lg:0 16px 38px #17345b1a,0 4px 12px #17345b0d;
+  --shadow-modal:0 24px 64px #0f234242,0 8px 20px #0f234224;
+  --glass-bg:rgba(255,255,255,.84);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --navy:#60a5fa;
+  --blue:#3b82f6;
+  --blue2:#60a5fa;
+  --pale:#17253d;
+  --bg:#0b1220;
+  --ink:#e6edf7;
+  --muted:#9fb0c7;
+  --line:#233147;
+  --green:#34d399;
+  --red:#f87171;
+  --amber:#fbbf24;
+  --purple:#c084fc;
+  --white:#111a2e;
+  --surface-2:#162238;
+  --surface-3:#1d2b45;
+  --card-soft:#131f35;
+  --builder-bg:#121e34;
+  --header-grad:linear-gradient(125deg,#0b162b,#16325b);
+  --shadow:0 10px 30px #00000059;
+  --shadow-sm:0 3px 10px #00000040,0 1px 2px #00000033;
+  --shadow-md:0 12px 28px #00000059,0 4px 10px #0000003d;
+  --shadow-lg:0 20px 44px #00000073,0 6px 16px #0000004d;
+  --shadow-modal:0 28px 72px #000000a6,0 10px 24px #00000066;
+  --glass-bg:rgba(17,26,46,.82);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--ink);transition:background .22s,color .22s}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:disabled,input:disabled,select:disabled,textarea:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+
+@keyframes hapticVibrate{
+  0%{transform:translate3d(0,0,0) scale(1)}
+  22%{transform:translate3d(-1.5px,0.5px,0) scale(.97)}
+  48%{transform:translate3d(1.5px,-0.5px,0) scale(.965)}
+  74%{transform:translate3d(-1px,0,0) scale(.985)}
+  100%{transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes modalEnter{
+  from{opacity:0;transform:translateY(10px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.haptic-pulse{animation:hapticVibrate .19s cubic-bezier(.36,.07,.19,.97)}
+
+.app{max-width:1120px;margin:auto;min-height:100vh;background:var(--bg)}
+header{background:var(--header-grad);color:#fff;padding:24px 22px 26px;box-shadow:var(--shadow-md);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff12,transparent 55%);pointer-events:none}
+.headrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.logo{width:48px;height:48px;border-radius:14px;background:#fff;color:#102c59;display:grid;place-items:center;font-weight:900;font-size:20px;letter-spacing:-1px;flex-shrink:0;box-shadow:0 6px 16px #07142938}
+.brand{font-size:12px;letter-spacing:1.5px;color:#d8e7ff;font-weight:700}
+.headtitle{font-size:25px;font-weight:800;margin:17px 0 5px;position:relative;z-index:1}
+.subtitle{color:#d8e7ff;font-size:14px;position:relative;z-index:1}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.year{border:1px solid #ffffff55;border-radius:30px;padding:7px 12px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 #ffffff33}
+.theme-btn{border:1px solid #ffffff55;background:#ffffff1a;color:#fff;border-radius:30px;padding:7px 14px;font-weight:700;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px #00000024,inset 0 1px 0 #ffffff38;transition:transform .16s,background .16s,box-shadow .16s}
+.theme-btn:hover{background:#ffffff2e;transform:translateY(-1px)}
+.theme-btn:active{transform:scale(.96)}
+
+.tabs{display:flex;gap:8px;padding:12px 16px;background:var(--glass-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;box-shadow:var(--shadow-sm)}
+.tab{border:1px solid transparent;background:var(--surface-3);color:var(--ink);padding:11px 16px;border-radius:11px;font-weight:700;flex:1;transition:transform .16s,background .16s,box-shadow .16s,border-color .16s;box-shadow:inset 0 1px 0 #ffffff22}
+.tab:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.tab:active{transform:scale(.97)}
+.tab.active{background:#102c59;color:#fff;box-shadow:0 6px 16px #102c5938,inset 0 1px 0 #ffffff33}
+[data-theme="dark"] .tab.active{background:var(--blue);color:#fff;box-shadow:0 6px 18px #3b82f64d,inset 0 1px 0 #ffffff33}
+
+.main{padding:20px 16px 42px}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow-md)}
+.panel h2{font-size:18px;margin:0 0 8px}
+.panel h3{font-size:15px;margin:0 0 12px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--white);box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.stat .num{font-size:27px;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums}
+.stat .label{font-size:12px;color:var(--muted);margin-top:3px}
+.field{margin:12px 0}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field select,.field textarea,select,input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--surface-2);color:var(--ink);outline:none;box-shadow:inset 0 1px 2px #0f23420a;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3b82f62b,var(--shadow-sm)}
+.btn{border:1px solid transparent;border-radius:11px;padding:11px 16px;background:var(--blue);color:#fff;font-weight:750;transition:transform .15s,filter .15s,box-shadow .15s,border-color .15s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 12px #245da82e,inset 0 1px 0 #ffffff38}
+.btn:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1.5px);box-shadow:0 8px 18px #245da83d,inset 0 1px 0 #ffffff45}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.97);box-shadow:0 2px 6px #245da824}
+.btn.secondary{background:var(--surface-3);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm),inset 0 1px 0 #ffffff24}
+.btn.outline{background:var(--white);color:var(--blue);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn.danger{background:#c34a4a1f;color:var(--red);border-color:#c34a4a38;box-shadow:0 3px 10px #c34a4a18}
+.btn.success{background:#16835422;color:var(--green);border-color:#16835444;box-shadow:0 3px 10px #1683541a}
+.btn.warn{background:#a96b1224;color:var(--amber);border-color:#a96b1244;box-shadow:0 3px 10px #a96b121a}
+.btn.whatsapp{background:#16835422;color:var(--green);border:1px solid #16835455;box-shadow:0 3px 10px #1683541a}
+.btn.rehearsal{background:var(--pale);color:var(--navy);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.btn.small{padding:7px 11px;font-size:12px;border-radius:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:800;background:var(--surface-3);color:var(--muted);white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff26}
+.badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.85}
+.badge.open,.badge.avail{background:#16835422;color:var(--green)}
+.badge.closed,.badge.none{background:var(--surface-3);color:var(--muted)}
+.badge.warn,.badge.maybe{background:#a96b1224;color:var(--amber)}
+.badge.unavail{background:#c34a4a21;color:var(--red)}
+.badge.regular{background:var(--pale);color:var(--blue)}
+.badge.special{background:#6d28d922;color:var(--purple)}
+.badge.listibqn{background:var(--pale);color:var(--blue)}
+
+/* Accordion de escalas publicadas na área do integrante */
+.member-sched-card{border:1px solid var(--line);border-radius:13px;margin-top:10px;background:var(--card-soft);box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .16s,box-shadow .16s}
+.member-sched-card.is-open{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.member-sched-summary{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.member-sched-summary:hover{background:var(--surface-2)}
+.member-sched-summary-left{display:flex;flex-direction:column;gap:4px;min-width:0}
+.member-sched-summary-title{font-weight:800;font-size:14.5px;color:var(--navy);font-variant-numeric:tabular-nums}
+.member-sched-summary-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.member-sched-chevron{font-size:12px;font-weight:900;color:var(--blue);transition:transform .2s;flex-shrink:0}
+.member-sched-card.is-open .member-sched-chevron{transform:rotate(180deg)}
+.member-sched-body{padding:0 14px 14px;border-top:1px solid var(--line);background:var(--card-soft)}
+
+.callout{background:var(--pale);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);font-size:13px;line-height:1.5;margin-top:10px;box-shadow:var(--shadow-sm)}
+.callout.warn{background:#a96b121c;border-color:#a96b1255;color:var(--amber)}
+.monthbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.monthbar select{max-width:250px}
+.daycard{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;background:var(--card-soft);box-shadow:var(--shadow-sm);transition:transform .16s,box-shadow .16s}
+.daycard:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.daycard.is-special{border-left:4px solid var(--purple)}
+.daycard.is-regular{border-left:4px solid var(--blue)}
+.daytitle{font-weight:800;font-size:15px;color:var(--navy);margin-bottom:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.daysub{font-size:12px;color:var(--muted);margin-bottom:11px;font-variant-numeric:tabular-nums}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choice{border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:12.5px;color:var(--muted);background:var(--white);box-shadow:var(--shadow-sm);transition:transform .14s,box-shadow .14s,border-color .14s}
+.choice:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.choice:active{transform:scale(.96)}
+.choice.selected[data-v="Disponível"]{background:#16835424;border-color:var(--green);color:var(--green);font-weight:700;box-shadow:0 4px 12px #16835426}
+.choice.selected[data-v="Indisponível"]{background:#c34a4a22;border-color:var(--red);color:var(--red);font-weight:700;box-shadow:0 4px 12px #c34a4a26}
+.choice.selected[data-v="Talvez"]{background:#a96b1224;border-color:var(--amber);color:var(--amber);font-weight:700;box-shadow:0 4px 12px #a96b1226}
+.tablewrap{overflow:auto;max-height:460px;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line)}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);background:var(--surface-2);position:sticky;top:0;z-index:1}
+tbody tr:hover{background:var(--surface-2)}
+.monthlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.monthitem{border:1px solid var(--line);border-radius:11px;padding:11px;display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--card-soft);box-shadow:var(--shadow-sm);transition:transform .15s,box-shadow .15s}
+.monthitem:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.monthitem strong{font-size:13px}
+.hidden{display:none!important}
+.footer{text-align:center;padding:20px;color:var(--muted);font-size:11px}
+.notice{font-size:12px;color:var(--muted);margin-top:10px}
+.empty{text-align:center;padding:22px;color:var(--muted);font-size:13px}
+.checkline{display:flex;align-items:center;gap:8px;font-size:13px}
+.checkline input{width:auto}
+code{background:var(--surface-3);padding:2px 6px;border-radius:6px}
+
+.special-box{border:1px dashed var(--purple);background:var(--card-soft);border-radius:13px;padding:15px;margin:14px 0;box-shadow:var(--shadow-sm)}
+.special-box h3{color:var(--purple);margin:0 0 8px}
+
+.sunday-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+.open-slot-card{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--card-soft);display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow-sm);transition:transform .17s,box-shadow .17s}
+.open-slot-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.open-slot-card.is-empty{border-left:4px solid var(--muted)}
+.open-slot-card.is-draft{border-left:4px solid var(--amber)}
+.open-slot-card.is-pub{border-left:4px solid var(--green)}
+.open-slot-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.open-slot-title{font-weight:800;font-size:14.5px;color:var(--navy);font-variant-numeric:tabular-nums}
+.open-slot-name{font-size:13.5px;color:var(--ink);font-weight:750;margin-top:2px}
+.open-slot-sub{font-size:12px;color:var(--blue);font-weight:650;margin-top:1px;font-variant-numeric:tabular-nums}
+.card-badges{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.coverage-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-variant-numeric:tabular-nums}
+.cov-pill{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--surface-3);color:var(--ink)}
+.cov-pill.vocal{background:var(--pale);color:var(--blue)}
+.cov-pill.inst{background:var(--surface-3);color:var(--navy)}
+.cov-pill.song{background:#1683541c;color:var(--green)}
+.cov-pill.zero{color:var(--muted)}
+.cov-pill.warn{background:#a96b1224;color:var(--amber)}
+.card-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+
+.builder-box{border:1px solid var(--line);background:var(--builder-bg);border-radius:14px;padding:16px;margin-top:14px;box-shadow:var(--shadow-lg)}
+.builder-topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.quick-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;padding:10px 12px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm)}
+.quick-switch select{max-width:340px;padding:8px 10px;font-size:13px}
+.checklist-box{border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:380px;overflow-y:auto;background:var(--white);box-shadow:var(--shadow-sm)}
+.alloc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 8px;border-bottom:1px solid var(--line);transition:background .14s}
+.alloc-row:hover{background:var(--surface-2)}
+.alloc-row:last-child{border-bottom:0}
+.alloc-row.is-unavail{background:#c34a4a12}
+.alloc-row.has-conflict{background:#a96b1214}
+.alloc-info{flex:1;min-width:210px}
+.alloc-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.alloc-controls select{width:auto;min-width:148px;padding:7px 9px;font-size:12px}
+.role-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+.role-box{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:var(--shadow-sm)}
+.role-box-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);margin-bottom:6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.role-item{padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink)}
+.role-item:last-child{border-bottom:0}
+.role-item-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.role-tag{display:inline-block;background:var(--pale);color:var(--blue);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;margin-right:6px}
+.remove-x{border:0;background:#c34a4a21;color:var(--red);border-radius:6px;padding:2px 7px;font-size:11px;font-weight:700;transition:transform .12s}
+.remove-x:active:not(:disabled){transform:scale(.92)}
+.my-role-banner{background:#1683541f;border:1px solid #16835455;color:var(--green);border-radius:9px;padding:8px 11px;font-size:12.5px;font-weight:700;margin:8px 0}
+.shift-pill{display:inline-block;background:var(--pale);color:var(--navy);border-radius:8px;padding:4px 9px;font-size:12px;font-weight:700;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+.schedule-card{border:1px solid var(--line);border-radius:13px;padding:14px;margin-top:12px;background:var(--card-soft);box-shadow:var(--shadow-sm);transition:transform .16s,box-shadow .16s}
+.schedule-card:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.schedule-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.schedule-title{font-weight:800;font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums}
+.schedule-obs{background:var(--surface-2);border-left:3px solid var(--blue2);padding:8px 10px;border-radius:6px;font-size:12px;color:var(--ink);margin-top:8px}
+
+/* Controles compactos S / N / — exclusivos da visão ADM */
+.sn-group{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.sn-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;padding:3px 8px;font-size:11px;font-weight:800;min-width:28px;text-align:center;transition:transform .12s,background .12s,border-color .12s}
+.sn-btn:hover:not(:disabled){transform:translateY(-1px)}
+.sn-btn.is-s{background:#16835424;border-color:var(--green);color:var(--green)}
+.sn-btn.is-n{background:#c34a4a22;border-color:var(--red);color:var(--red)}
+.sn-btn.is-p{background:#a96b1224;border-color:var(--amber);color:var(--amber)}
+.att-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+
+/* Repertório 1-clique */
+.rep-section{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.rep-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.rep-toolbar input{flex:1;min-width:220px;padding:8px 11px;font-size:13px}
+.shift-selector-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.shift-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;padding:7px 13px;font-size:12.5px;font-weight:800;transition:transform .14s,background .14s,border-color .14s}
+.shift-btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--blue)}
+.shift-btn.active{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:0 4px 12px #245da833}
+.picker-list{border:1px solid var(--line);border-radius:12px;background:var(--white);max-height:280px;overflow-y:auto;box-shadow:var(--shadow-sm)}
+.picker-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);transition:background .14s}
+.picker-row:last-child{border-bottom:0}
+.picker-row:hover{background:var(--surface-2)}
+.picker-actions{display:flex;gap:5px;flex-wrap:wrap;flex-shrink:0}
+.rep-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.rep-grid.single{grid-template-columns:1fr}
+.rep-box{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;box-shadow:var(--shadow-sm)}
+.rep-box-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--navy);margin-bottom:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.song-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12.5px;flex-wrap:wrap}
+.song-item:last-child{border-bottom:0}
+.song-meta{font-size:11.5px;color:var(--muted)}
+.song-key{display:inline-block;background:var(--pale);color:var(--navy);border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:800;margin-left:4px}
+.song-link{color:var(--blue);text-decoration:none;font-weight:700;font-size:11.5px;margin-left:6px}
+.song-link:hover{text-decoration:underline}
+.song-actions{display:flex;gap:4px;flex-shrink:0;align-items:center;flex-wrap:wrap}
+.icon-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .12s,background .12s}
+.icon-btn:hover:not(:disabled){background:var(--pale);transform:translateY(-1px)}
+.icon-btn:active:not(:disabled){transform:scale(.92)}
+.song-form-box{border:1px solid var(--line);background:var(--builder-bg);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+
+/* Modais */
+.modal-backdrop{position:fixed;inset:0;background:#070d1999;backdrop-filter:blur(4px);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:460px;width:100%;box-shadow:var(--shadow-modal);max-height:88vh;overflow-y:auto;animation:modalEnter .2s cubic-bezier(.16,1,.3,1)}
+.modal.wide{max-width:680px}
+.modal h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.modal p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.rehearsal-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;background:var(--card-soft);box-shadow:var(--shadow-sm)}
+.rehearsal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.rehearsal-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+
+/* Accordion exclusivo do Modo Ensaio */
+.rehearsal-acc-card{border:1px solid var(--line);border-radius:13px;margin-top:10px;background:var(--card-soft);box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .16s,box-shadow .16s}
+.rehearsal-acc-card.is-open{border-color:var(--blue);box-shadow:var(--shadow-md)}
+.rehearsal-acc-summary{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:13px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
+.rehearsal-acc-summary:hover{background:var(--surface-2)}
+.rehearsal-acc-title{font-weight:800;font-size:14.5px;color:var(--navy);font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rehearsal-acc-chevron{font-size:12px;font-weight:900;color:var(--blue);transition:transform .2s;flex-shrink:0}
+.rehearsal-acc-card.is-open .rehearsal-acc-chevron{transform:rotate(180deg)}
+.rehearsal-acc-body{padding:0 14px 14px;border-top:1px solid var(--line);background:var(--card-soft)}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17243a;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:var(--shadow-lg);z-index:60;font-size:13px;max-width:92%;text-align:center;display:none;animation:modalEnter .18s ease-out}
+.toast.warn{background:#8a5607}
+.toast.danger{background:#992b2b}
+@media(max-width:650px){
+  header{padding:18px 16px}
+  .headtitle{font-size:22px}
+  .main{padding:14px 12px 32px}
+  .panel{padding:15px}
+  .grid,.grid3,.sunday-grid,.role-cols,.rep-grid,.monthlist{grid-template-columns:1fr}
+  .tabs{padding:10px}
+  .tab{padding:10px 8px;font-size:13px}
+}
+
+body.member-only-mode #tabAdmin,
+body.member-only-mode #adminArea,
+body.member-only-mode #v15PreviewPill,
+body.member-only-mode #v17PreviewPill,
+body.member-only-mode [data-area="admin"],
+body.member-only-mode button[onclick*="admin"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.member-only-mode .tabs{justify-content:center}
+body.member-only-mode #tabMember{flex:0 1 320px}
+
+
+.auth-status-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);margin-bottom:14px}
+.auth-hint{font-size:12px;color:var(--muted)}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="headrow">
+      <div class="logo">IB</div>
+      <div>
+        <div style="font-weight:850;font-size:16px">IBQN</div>
+        <div class="brand">MINISTÉRIO DE LOUVOR</div>
+      </div>
+      <div class="head-actions">
+        <button class="theme-btn" id="themeToggleBtn" type="button" onclick="toggleTheme()" aria-label="Alternar tema claro e escuro">🌙 Escuro</button>
+        <div class="year">2027</div>
+      </div>
+    </div>
+    <div class="headtitle">Escalas e Disponibilidade</div>
+    <div class="subtitle">Igreja Batista Quinze de Novembro · Nilópolis-RJ</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" id="tabMember" onclick="switchArea('member')">Área do integrante</button>
+    <button class="tab" id="tabAdmin" onclick="switchArea('admin')">Administração</button>
+  </nav>
+
+  <!-- ==================== ÁREA DO INTEGRANTE ==================== -->
+  <main class="main" id="memberArea">
+    <section id="memberHome">
+      <div class="panel">
+        <h2>Olá, integrante!</h2>
+        <p class="muted">Acesse seu cadastro e informe sua disponibilidade para os cultos de 2027.</p>
+        <div class="field">
+          <label for="memberCode">Seu código individual</label>
+          <input id="memberCode" placeholder="Ex.: IBQN-2027-001">
+        </div>
+        <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_auth_v18</strong> (com fallback seguro em memória).</div>
+        <div class="actions">
+          <button class="btn" onclick="enterMember()">Acessar minha área</button>
+          <button class="btn secondary" onclick="showRegister()">Primeiro acesso / cadastro</button>
+        </div>
+        <p class="notice">Base limpa para testes: clique em <strong>Primeiro acesso / cadastro</strong> para criar o primeiro integrante (ex.: <strong>IBQN-2027-001</strong>).</p>
+      </div>
+      <div class="grid">
+        <div class="stat"><div class="num">2027</div><div class="label">Ano das escalas</div></div>
+        <div class="stat"><div class="num" id="memberOpenCount">1/12</div><div class="label">Meses liberados</div></div>
+      </div>
+    </section>
+
+    <section id="registerSection" class="panel hidden">
+      <h2 id="registerTitle">Cadastro do integrante</h2>
+      <p class="muted">Preencha seus dados pessoais e musicais. Os campos com * são obrigatórios.</p>
+      <div class="field"><label for="regName">Nome completo *</label><input id="regName" placeholder="Seu nome completo"></div>
+      <div class="grid">
+        <div class="field"><label for="regBirth">Data de nascimento</label><input id="regBirth" type="date"></div>
+        <div class="field"><label for="regPhone">Telefone / WhatsApp *</label><input id="regPhone" placeholder="(21) 99999-9999"></div>
+      </div>
+      <div class="field"><label for="regEmail">E-mail</label><input id="regEmail" type="email" placeholder="seuemail@exemplo.com"></div>
+
+      <h3>Endereço</h3>
+      <div class="grid">
+        <div class="field"><label for="regStreet">Rua</label><input id="regStreet"></div>
+        <div class="field"><label for="regNumber">Número</label><input id="regNumber"></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="regComplement">Complemento</label><input id="regComplement"></div>
+        <div class="field"><label for="regDistrict">Bairro</label><input id="regDistrict"></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="regCity">Cidade</label><input id="regCity" value="Nilópolis"></div>
+        <div class="field"><label for="regZip">CEP</label><input id="regZip" placeholder="26500-000"></div>
+      </div>
+
+      <h3>Informações musicais</h3>
+      <div class="field">
+        <label for="regArea">Área de atuação *</label>
+        <select id="regArea" onchange="toggleVoice()">
+          <option>Vocal</option>
+          <option>Instrumental</option>
+          <option>Vocal e instrumental</option>
+        </select>
+      </div>
+      <div class="field" id="voiceField">
+        <label for="regVoice">Classificação vocal</label>
+        <select id="regVoice">
+          <option value="">Selecione</option>
+          <option>Soprano</option>
+          <option>Contralto</option>
+          <option>Tenor</option>
+          <option>Barítono</option>
+          <option>Baixo</option>
+          <option>Não sei informar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Instrumentos (selecione todos os aplicáveis)</label>
+        <div class="grid">
+          <label class="checkline"><input type="checkbox" name="instrument" value="Violão"> Violão</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Guitarra"> Guitarra</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Contrabaixo"> Contrabaixo</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Teclado"> Teclado</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Piano"> Piano</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Bateria"> Bateria</label>
+          <label class="checkline"><input type="checkbox" name="instrument" value="Percussão"> Percussão</label>
+        </div>
+      </div>
+      <div class="field"><label for="regOther">Outros instrumentos</label><input id="regOther" placeholder="Especifique, se houver"></div>
+      <div class="actions">
+        <button class="btn" onclick="saveMember()">Salvar cadastro</button>
+        <button class="btn secondary" onclick="cancelRegister()">Cancelar</button>
+      </div>
+    </section>
+
+    <section id="memberDashboard" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap">
+          <div>
+            <h2 id="welcomeName">Minha área</h2>
+            <div class="muted" id="welcomeCode"></div>
+          </div>
+          <span class="badge open">Acesso de integrante</span>
+        </div>
+        <div class="actions">
+          <button class="btn" onclick="showAvailability()">Informar disponibilidade</button>
+          <button class="btn secondary" onclick="editMember()">Editar cadastro</button>
+          <button class="btn outline" onclick="logoutMember()">Sair</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Meu resumo</h3>
+        <div class="grid">
+          <div class="stat"><div class="num" id="myResponses">0</div><div class="label">Cultos respondidos</div></div>
+          <div class="stat"><div class="num" id="myMonths">1</div><div class="label">Mês(es) liberado(s)</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Minhas escalas publicadas</h3>
+        <p class="muted">Aqui aparecem <strong>somente</strong> as escalas publicadas pela administração nas quais o seu código está incluído. Clique em um culto para expandir (accordion exclusivo).</p>
+        <div id="memberPublishedSchedules"></div>
+      </div>
+    </section>
+
+    <section id="availabilitySection" class="hidden">
+      <div class="panel">
+        <h2>Minha disponibilidade</h2>
+        <p class="muted">Informe sua disponibilidade para cada culto do mês (regulares de Domingo, Terça às 20h e Quinta às 20h, além de eventos especiais). Uma resposta não preenchida nunca é considerada disponibilidade.</p>
+        <div class="monthbar">
+          <label for="memberMonth" class="muted" style="font-weight:700">Mês:</label>
+          <select id="memberMonth" onchange="renderAvailability()"></select>
+          <span id="memberMonthStatus"></span>
+        </div>
+        <div id="availabilityContent"></div>
+        <div class="actions">
+          <button class="btn secondary" onclick="backDashboard()">Voltar</button>
+          <button class="btn" onclick="saveAvailability()">Salvar respostas</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== ÁREA ADMINISTRATIVA ==================== -->
+  <main class="main hidden" id="adminArea">
+    <div class="panel">
+      <div class="auth-status-bar">
+        <div class="auth-hint">Sessão administrativa ativa neste navegador.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn small secondary" onclick="openChangeAdminPasswordModal()">Alterar senha</button>
+          <button type="button" class="btn small warn" onclick="lockAdminSession()">Bloquear / Sair</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2>Painel administrativo</h2>
+          <p class="muted">Gerencie integrantes, períodos, cultos regulares (Terça e Quinta às 20h) e especiais, repertório, escalas, presença S/N e relatórios.</p>
+        </div>
+        <span class="badge open">Auth v19 · Produção</span>
+      </div>
+      <div class="callout">Dados salvos localmente em <code>localStorage</code> com a chave <strong>ibqn_escalas_2027_auth_v18</strong> (com fallback seguro em memória) e espelho em <code>ibqn_participacoes_db_v1</code>.</div>
+      <div class="actions">
+        <button class="btn small outline" onclick="exportBackupJSON()">💾 Exportar backup JSON</button>
+        <button class="btn small whatsapp" onclick="copyMemberLink()">🔗 Copiar link do integrante (sem ADM)</button>
+        <label class="btn small secondary" style="margin:0">
+          📥 Importar backup JSON
+          <input type="file" accept=".json,application/json" onchange="importBackupJSON(event)" style="display:none">
+        </label>
+      </div>
+    </div>
+
+    <div class="grid3" style="margin-bottom:16px">
+      <div class="stat"><div class="num" id="statMembers">6</div><div class="label">Integrantes cadastrados</div></div>
+      <div class="stat"><div class="num" id="statMonths">1/12</div><div class="label">Meses liberados</div></div>
+      <div class="stat"><div class="num" id="statSongs">101</div><div class="label">Músicas no repertório</div></div>
+    </div>
+
+    <!-- PAINEL PRINCIPAL: CULTOS E CRIAÇÃO DE ESCALAS -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin-bottom:4px">Criação de escalas (Cultos regulares e especiais)</h2>
+          <p class="muted" style="margin:0">Os cultos de <strong>Domingo</strong> (Manhã 10h e Noite 19h), <strong>Terça</strong> (20h) e <strong>Quinta</strong> (20h) são gerados automaticamente. Você também pode cadastrar cultos especiais manualmente.</p>
+        </div>
+        <button class="btn small outline" id="toggleSpecialFormBtn" onclick="toggleSpecialServiceForm()">+ Novo culto / evento especial</button>
+      </div>
+
+      <div id="specialServiceBox" class="special-box hidden">
+        <h3 id="specialFormTitle">Novo culto / evento especial</h3>
+        <div class="grid3">
+          <div class="field" style="margin:4px 0">
+            <label for="specDate">Data do culto *</label>
+            <input id="specDate" type="date" min="2027-01-01" max="2027-12-31">
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label for="specName">Nome do culto *</label>
+            <input id="specName" placeholder="Ex.: Culto das Mulheres, Culto da Virada">
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label for="specTime">Horário *</label>
+            <input id="specTime" placeholder="Ex.: 20h ou Manhã 10h e Noite 19h">
+          </div>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn small" onclick="saveSpecialService()">Salvar culto especial</button>
+          <button class="btn small secondary" onclick="cancelSpecialServiceForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="monthbar" style="margin-top:14px">
+        <label for="schedMonth" class="muted" style="font-weight:700">Mês de 2027:</label>
+        <select id="schedMonth" onchange="renderServicesGrid()"></select>
+        <label for="schedTypeFilter" class="muted" style="font-weight:700">Filtrar:</label>
+        <select id="schedTypeFilter" onchange="renderServicesGrid()" style="max-width:210px">
+          <option value="all">Todos os cultos</option>
+          <option value="sundays">Domingos</option>
+          <option value="midweek">Terça e Quinta (20h)</option>
+          <option value="special">Especiais</option>
+        </select>
+      </div>
+
+      <div id="openServicesGrid" class="sunday-grid"></div>
+
+      <!-- MONTADOR INTERATIVO -->
+      <div id="scheduleBuilderBox" class="builder-box hidden">
+        <div class="builder-topbar">
+          <div>
+            <h3 style="margin:0;color:var(--navy)" id="builderHeading">Montar escala do culto</h3>
+            <div class="muted" id="builderSubheading"></div>
+          </div>
+          <span id="builderStatusBadge"></span>
+        </div>
+
+        <div class="quick-switch">
+          <label for="quickServiceSwitch" style="font-size:12px;font-weight:700;color:var(--muted)">Trocar culto rapidamente:</label>
+          <select id="quickServiceSwitch" onchange="switchBuilderService(this.value)"></select>
+          <button type="button" class="btn small outline" onclick="copyRepertoireFromAnotherSchedule()">Copiar músicas de outro culto</button>
+        </div>
+
+        <div id="builderLockBanner" class="callout warn hidden">
+          🔒 <strong>Escala publicada — edição bloqueada.</strong> Para adicionar/remover integrantes ou alterar músicas/observação, clique primeiro em <strong>Reverter para rascunho</strong>.
+        </div>
+
+        <div id="builderConflictBanner" class="callout warn hidden"></div>
+        <div id="builderRepAlertBanner" class="callout warn hidden"></div>
+
+        <div class="monthbar" style="justify-content:space-between;margin:10px 0 6px">
+          <label style="font-size:12px;font-weight:700;color:var(--muted)">Integrantes e disponibilidade para este culto</label>
+          <select id="schedAvailFilter" onchange="renderScheduleMembersAllocator()" style="max-width:230px;padding:7px 10px;font-size:12px">
+            <option value="avail">Apenas disponíveis</option>
+            <option value="avail_maybe">Disponíveis e talvez</option>
+            <option value="all" selected>Todos os integrantes</option>
+          </select>
+        </div>
+
+        <div id="schedMembersList" class="checklist-box"></div>
+
+        <div class="field" style="margin-top:14px">
+          <label id="previewLabel">Prévia ao vivo da escala</label>
+          <div id="schedAllocatedPreview" class="role-cols"></div>
+        </div>
+
+        <!-- MÚSICAS DO CULTO (1 CLIQUE) -->
+        <div class="rep-section">
+          <label style="display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px">Associação e ajuste de músicas em 1 clique</label>
+          <div class="muted" id="repHint" style="font-size:12px;margin-bottom:8px"></div>
+          <div id="sundayShiftBar" class="shift-selector-bar hidden">
+            <span style="font-size:12px;font-weight:800;color:var(--navy)">Turno do domingo:</span>
+            <button type="button" class="shift-btn active" id="shiftBtnMorning" onclick="setSundaySongShift('morning')">☀️ Manhã (10h)</button>
+            <button type="button" class="shift-btn" id="shiftBtnNight" onclick="setSundaySongShift('night')">🌙 Noite (19h)</button>
+            <span class="muted" id="sundayShiftCounts" style="margin-left:auto;font-size:12px;font-weight:700"></span>
+          </div>
+          <div class="rep-toolbar">
+            <input id="pickerSearch" oninput="renderRepertoireBuilder()" placeholder="Buscar música, artista ou tom no Repertório IBQN...">
+          </div>
+          <div id="schedRepertoireBuilder"></div>
+        </div>
+
+        <div class="field">
+          <label for="schedObs">Observação (opcional)</label>
+          <textarea id="schedObs" placeholder="Ex.: Chegar 30 minutos antes para passagem de som."></textarea>
+        </div>
+
+        <div class="actions" id="builderActions"></div>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+        <h3 style="margin:0">Escalas criadas</h3>
+        <button class="btn small outline" onclick="exportPublishedSchedulesCSV()">Exportar escalas publicadas (CSV)</button>
+      </div>
+      <div id="adminSchedulesList"></div>
+    </div>
+
+    <!-- BANCO DE PARTICIPAÇÕES (RESUMO CONSOLIDADO ADM) -->
+    <div class="panel" id="adminParticipationsPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">Banco de participações (Resumo consolidado)</h2>
+          <p class="muted" style="margin:2px 0 0">Sincronizado em <code>ibqn_participacoes_db_v1</code> com S/N e taxa de cumprimento.</p>
+        </div>
+        <button class="btn small outline" onclick="exportParticipationsDBJSON()">Exportar JSON</button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Código</th><th>Integrante</th><th>Área</th><th>Escalas</th><th>S</th><th>N</th><th>Pend.</th><th>Taxa</th></tr></thead>
+          <tbody id="participationsSummaryTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BANCO DE MÚSICAS / REPERTÓRIO -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h2 style="margin:0">Repertório IBQN</h2>
+          <p class="muted" style="margin:2px 0 0" id="songsCountSummary">Músicas reunidas no Repertório IBQN.</p>
+        </div>
+        <button class="btn small outline" onclick="toggleSongForm()">+ Nova música</button>
+      </div>
+
+      <div class="monthbar" style="margin-bottom:10px">
+        <input id="songsSearchInput" oninput="renderSongsTable()" placeholder="Buscar por título, artista ou tom..." style="max-width:340px;padding:8px 10px;font-size:13px">
+      </div>
+
+      <div id="songFormBox" class="song-form-box hidden">
+        <h3 id="songFormTitle" style="margin:0 0 8px;color:var(--navy)">Nova música</h3>
+        <div class="grid3">
+          <div class="field" style="margin:4px 0">
+            <label for="songTitle">Título *</label>
+            <input id="songTitle" placeholder="Ex.: Bondade de Deus">
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label for="songArtist">Artista / Versão</label>
+            <input id="songArtist" placeholder="Ex.: Isaías Saad">
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label for="songKey">Tom (opcional)</label>
+            <input id="songKey" placeholder="Ex.: G, Ab, Em">
+          </div>
+        </div>
+        <div class="grid">
+          <div class="field" style="margin:4px 0">
+            <label for="songSpotify">Link Spotify (opcional)</label>
+            <input id="songSpotify" placeholder="https://open.spotify.com/track/...">
+          </div>
+          <div class="field" style="margin:4px 0">
+            <label for="songYoutube">Link YouTube (opcional)</label>
+            <input id="songYoutube" placeholder="https://youtube.com/...">
+          </div>
+        </div>
+        <div class="field" style="margin:4px 0">
+          <label for="songNotes">Notas / Ordem (opcional)</label>
+          <input id="songNotes" placeholder="Ex.: Intro → Verso → Refrão 2x">
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn small" onclick="saveSong()">Salvar música</button>
+          <button class="btn small secondary" onclick="cancelSongForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Música</th><th>Artista / Versão</th><th>Tom</th><th>Atalhos</th><th>Ações</th></tr></thead>
+          <tbody id="songsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CONTROLE DOS MESES -->
+    <div class="panel">
+      <h2>Controle dos meses</h2>
+      <p class="muted">Libere um mês para receber respostas de disponibilidade ou feche-o quando necessário.</p>
+      <div class="monthlist" id="monthAdminList"></div>
+    </div>
+
+    <!-- INTEGRANTES CADASTRADOS -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <h2 style="margin:0">Integrantes cadastrados</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input id="membersSearchInput" oninput="renderMembersTable()" placeholder="Buscar nome, código, voz ou instrumento..." style="max-width:260px;padding:8px 10px;font-size:13px">
+          <select id="membersAreaFilter" onchange="renderMembersTable()" style="max-width:200px;padding:8px 10px;font-size:13px">
+            <option value="Todos">Todas as áreas</option>
+            <option value="Vocal">Vocal</option>
+            <option value="Instrumental">Instrumental</option>
+            <option value="Vocal e instrumental">Vocal e instrumental</option>
+          </select>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Nome</th><th>Código</th><th>Área</th><th>Voz / Instrumentos</th><th>Contato</th></tr></thead>
+          <tbody id="membersTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- RELATÓRIO DE DISPONIBILIDADES -->
+    <div class="panel">
+      <h2>Relatório de disponibilidades</h2>
+      <div class="monthbar">
+        <select id="reportMonth" onchange="renderReport()"></select>
+        <select id="reportArea" onchange="renderReport()">
+          <option value="Todos">Todas as áreas</option>
+          <option>Vocal</option>
+          <option>Instrumental</option>
+          <option>Vocal e instrumental</option>
+        </select>
+      </div>
+      <div class="tablewrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Integrante</th><th>Data</th><th>Culto</th><th>Disponibilidade</th></tr></thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="exportCSV()">Exportar CSV</button>
+        <button class="btn secondary" onclick="askResetDemo()">Limpar / resetar base (vazio)</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">IGREJA BATISTA QUINZE DE NOVEMBRO · IBQN<br>Versão Auth v19 (Produção) — turno de domingo (Manhã/Noite), accordion exclusivo, WhatsApp administrativo e backup JSON.</div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO -->
+<div class="modal-backdrop hidden" id="confirmModal">
+  <div class="modal">
+    <h3 id="confirmTitle">Confirmar ação</h3>
+    <p id="confirmMessage"></p>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn secondary" onclick="closeConfirm()">Cancelar</button>
+      <button class="btn danger" id="confirmOkBtn">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL MODO ENSAIO -->
+<div class="modal-backdrop hidden" id="rehearsalModal">
+  <div class="modal wide">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <div>
+        <h3 id="rehearsalTitle">Modo Ensaio</h3>
+        <p id="rehearsalSubtitle"></p>
+      </div>
+      <button class="btn small secondary" onclick="closeRehearsal()">Fechar</button>
+    </div>
+    <div class="callout" style="margin-top:10px">
+      Atalhos externos para estudo: <strong>Letra</strong> (Letras.mus.br), <strong>Cifra</strong> (Cifra Club), <strong>Spotify</strong> e <strong>YouTube</strong>. Letras protegidas e arquivos MP3/MP4 não são embutidos no app.
+    </div>
+    <div id="rehearsalContent" style="margin-top:10px"></div>
+  </div>
+</div>
+
+
+<!-- MODAL DE AUTENTICAÇÃO ADMINISTRATIVA -->
+<div class="modal-backdrop hidden" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+  <div class="modal">
+    <h3 id="adminAuthTitle">Acesso administrativo</h3>
+    <p>Digite a senha de administrador para liberar a aba <strong>Administração</strong>.</p>
+    <div class="field">
+      <label for="adminPassInput">Senha administrativa</label>
+      <input id="adminPassInput" type="password" placeholder="Digite a senha" autocomplete="current-password" onkeydown="if(event.key==='Enter')submitAdminAuth()">
+    </div>
+    <div class="field" id="adminPassConfirmField">
+      <label for="adminPassConfirmInput">Confirmar senha (primeiro acesso)</label>
+      <input id="adminPassConfirmInput" type="password" placeholder="Repita a senha para definir" autocomplete="new-password" onkeydown="if(event.key==='Enter')submitAdminAuth()">
+    </div>
+    <div class="callout warn" id="adminAuthError" style="display:none"></div>
+    <div class="actions" style="justify-content:flex-end">
+      <button type="button" class="btn secondary" onclick="closeAdminAuthModal()">Cancelar</button>
+      <button type="button" class="btn" id="adminAuthSubmitBtn" onclick="submitAdminAuth()">Entrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const months=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const weekDays=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const VOCAL_ROLES=['Soprano','Contralto','Tenor','Barítono','Baixo','Vocal / Apoio'];
+const INST_ROLES=['Violão','Guitarra','Contrabaixo','Teclado','Piano','Bateria','Percussão'];
+const key='ibqn_escalas_2027_auth_v18';
+const LEGACY_KEYS=['ibqn_escalas_2027_auth_v18','ibqn_escalas_2027_demo_v13','ibqn_escalas_2027_demo_v11','ibqn_escalas_2027_demo_v10','ibqn_escalas_2027_demo_v9'];
+const DB_KEY='ibqn_participacoes_db_v1';
+const THEME_KEY='ibqn_theme_v1';
+
+let memberOnlyMode = false;
+function isMemberOnlyMode(){
+  try{
+    const params = new URLSearchParams(window.location.search || '');
+    const view = (params.get('view') || params.get('modo') || '').toLowerCase();
+    const hash = (window.location.hash || '').toLowerCase();
+    return view === 'member' || view === 'integrante' || hash === '#member' || hash === '#integrante';
+  }catch(e){ return false; }
+}
+let _memberAutoLoggedIn = false;
+function applyMemberOnlyMode(){
+  memberOnlyMode = isMemberOnlyMode();
+  document.body.classList.toggle('member-only-mode', memberOnlyMode);
+  const tabAdmin = document.getElementById('tabAdmin');
+  const adminArea = document.getElementById('adminArea');
+  const pill15 = document.getElementById('v15PreviewPill');
+  const pill16 = document.getElementById('v16PreviewPill');
+  if(memberOnlyMode){
+    if(tabAdmin){ tabAdmin.style.display = 'none'; tabAdmin.setAttribute('hidden',''); tabAdmin.remove(); }
+    if(adminArea){ adminArea.style.display = 'none'; adminArea.setAttribute('hidden',''); }
+    if(pill15) pill15.style.display = 'none';
+    if(pill16) pill16.style.display = 'none';
+    document.getElementById('memberArea')?.classList.remove('hidden');
+    document.getElementById('tabMember')?.classList.add('active');
+    if(!_memberAutoLoggedIn){
+      _memberAutoLoggedIn = true;
+      try{
+        const params = new URLSearchParams(window.location.search || '');
+        const rawCode = (params.get('codigo') || params.get('membro') || '').trim().toUpperCase();
+        if(rawCode){
+          const inp = document.getElementById('memberCode');
+          if(inp) inp.value = rawCode;
+          const found = state.members.find(m => m.code === rawCode);
+          if(found){ activeMember = found; openMemberScheduleId = null; showDashboard(); }
+        }
+      }catch(e){}
+    }
+  }
+}
+function buildMemberShareLink(code=''){
+  try{
+    const u = new URL(window.location.href);
+    if(u.protocol === 'http:' || u.protocol === 'https:'){
+      u.searchParams.set('view', 'member');
+      if(code) u.searchParams.set('codigo', code);
+      else u.searchParams.delete('codigo');
+      return u.toString();
+    }
+  }catch(e){}
+  return code ? `?view=member&codigo=${encodeURIComponent(code)}` : '?view=member';
+}
+async function copyMemberLink(code=''){
+  const link = buildMemberShareLink(code);
+  const ok = await copyTextToClipboard(link);
+  toast(ok ? 'Link do integrante (sem visão ADM) copiado!' : 'Não foi possível copiar o link.', ok ? '' : 'warn');
+}
+
+
+const memoryStorage={};
+function storageGet(k){
+  try{
+    if(window.localStorage) return window.localStorage.getItem(k);
+  }catch(e){}
+  return Object.prototype.hasOwnProperty.call(memoryStorage,k)?memoryStorage[k]:null;
+}
+function storageSet(k,v){
+  try{
+    if(window.localStorage){window.localStorage.setItem(k,v);return;}
+  }catch(e){}
+  memoryStorage[k]=String(v);
+}
+
+let state, activeMember=null, openMemberScheduleId=null, openRehearsalScheduleId=null, pending={}, activeServiceId=null, editingScheduleId=null, editingSpecialId=null, editingSongId=null, draftAllocations=[], draftAttendance={}, draftRepertoire={morning:[],night:[],single:[]}, draftExecutedSongs={morning:{},night:{},single:{}}, sundaySongShift='morning', confirmCallback=null;
+
+function triggerHapticFeedback(el,duration=12){
+  if(el&&el.classList){
+    el.classList.remove('haptic-pulse');
+    void el.offsetWidth;
+    el.classList.add('haptic-pulse');
+    clearTimeout(el._hapticTimer);
+    el._hapticTimer=setTimeout(()=>el.classList.remove('haptic-pulse'),220);
+  }
+  try{if(navigator&&typeof navigator.vibrate==='function')navigator.vibrate(duration);}catch(e){}
+}
+document.addEventListener('click',(ev)=>{
+  const target=ev.target.closest('button,.choice,.chip,.icon-btn,.remove-x');
+  if(!target||target.disabled)return;
+  const isStrong=target.classList.contains('btn')&&!target.classList.contains('small');
+  triggerHapticFeedback(target,isStrong?16:10);
+},true);
+
+function applyTheme(theme){
+  const t=theme==='dark'?'dark':'light';
+  document.documentElement.setAttribute('data-theme',t);
+  storageSet(THEME_KEY,t);
+  const btn=document.getElementById('themeToggleBtn');
+  if(btn)btn.textContent=t==='dark'?'☀️ Claro':'🌙 Escuro';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+  applyTheme(cur==='dark'?'light':'dark');
+}
+function initTheme(){
+  const saved=storageGet(THEME_KEY);
+  if(saved==='dark'||saved==='light'){applyTheme(saved);return;}
+  const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(prefersDark?'dark':'light');
+}
+
+function seedSongs(){
+  const list2027=[
+    ['Há Poder','Florianópolis House Of Prayer (fhop music)'],
+    ['Não, Não Há','Pib de Curitiba'],
+    ['Leão e Cordeiro','Marcus Salles'],
+    ['Nosso Deus','Marcus Salles'],
+    ['Vem Senhor Jesus','Marcus Salles'],
+    ['Somente a Um Deus Assim','Pib de Curitiba'],
+    ['Tu És Santo','Pib de Curitiba']
+  ];
+  const listMin=[
+    ['Preciso de Ti','Diante do Trono'],['Jesus, o Plano Perfeito','Renascer Praise'],['Santo Pra Sempre','Marine Friesen'],['Ao Nosso Deus','Corinhos Evangélicos'],['Ousado Amor','Nívea Soares'],['Vai e Não Peques Mais','Marcos Góes'],['Tu És Soberano','Asaph Borba'],['Me Derramar','Coral Som do Céu'],['Nunca Pare de Lutar','Ludmila Ferber'],['Quão Formoso És','Ministério Koinonya de Louvor'],['O Nosso General É Cristo','Adhemar de Campos'],['Gratidão','Florianópolis House Of Prayer (fhop music)'],['Alfa E Ômega','Asaph Borba'],['Jeová Jireh','Aline Barros'],['Escape','Renascer Praise'],['Nada Além do Sangue','Fernandinho'],['Meu Prazer (Em Espírito e Em Verdade)','Ministério Koinonya de Louvor'],['Promessa','Renascer Praise'],['Grande É o Senhor','Adhemar de Campos'],['Tua Unção','Ministério Além do Véu'],['Pai Nosso','Pedras Vivas'],['Rompendo em Fé','Comunidade Evangélica Internacional da Zona Sul (CEIZS)'],['Te Louvarei','Davi Sacer'],['Eu Vejo a Glória','Corinhos Evangélicos'],['Ruja o Leão / Que Se Abram Os Céus (part. Nívea Soares)','Isaías Saad'],['Estamos de Pé','Marcus Salles'],['Lugar Seguro','Aline Barros'],['Digno É o Senhor (Worthy Is The Lamb)','Aline Barros'],['Se Não For Pra Te Adorar','Fernandinho'],['Maranata','Ministério Avivah'],['Filho do Deus Vivo','Nívea Soares'],['Sacrifício de Louvor','Primeira Igreja Batista de Trindade (PIB Trindade)'],['Ele É Exaltado','Adhemar de Campos'],['Te Agradeço','Diante do Trono'],['Confiarei','Comunidade Evangélica Internacional da Zona Sul (CEIZS)'],['Há Uma Unção','Kleber Lucas'],['Graças Dou','Pib de Curitiba'],['Oh, Quão Lindo Esse Nome É (What A Beautiful Name)','Ana Nóbrega'],['Renova-me, Senhor','Aline Barros'],['Bendito Serei','Nani Azevedo'],['Teu Amor Não Falha','Nívea Soares'],['Bondade de Deus','IBAB Celebração'],['Eu Me Rendo','Renascer Praise'],['Cria em mim','Comunidade de Nilópolis'],['Tu És / Águas Purificadoras (Pot-pourri)','Florianópolis House Of Prayer (fhop music)'],['Coração Igual Ao Teu','Diante do Trono'],['Eu Te louvarei, meu bom Jesus','Ronaldo Bezerra'],['Videira','Cláudio Claro'],['Novo Dia, Novo Tempo','Renascer Praise'],['Caminho No Deserto','Soraya Moraes'],['Segurança','Igreja Batista Nova Jerusalém'],['O Que Sua Glória Fez Comigo','Fernanda Brum'],['Águas Purificadoras','Diante do Trono'],['Rio de Deus','Sara Nossa Terra'],['Tu És Bom','Soraya Moraes'],['Toda Sorte de Bênção','Ministério Apascentar de Louvor (Toque No Altar)'],['Ao Único','Corinhos Evangélicos'],['Ser Conhecido de Deus','Renascer Praise'],['Ora Vem (Maranata)','Ministério Sarando a Terra Ferida'],['Poderoso (part. Jéssica Augusto)','Coral Voice Soul'],['Andando Sobre As Águas','Renascer Praise'],['Em Nome de Jesus','Aline Silva'],['Teu Reino','Ministério Cristo Vivo'],['A Ele a Glória','Diante do Trono'],['Lugares Altos','Diante do Trono'],['O Amor de Deus','Rachel Novaes'],['Aclame Ao Senhor','Diante do Trono'],['Meu Mestre','Irmão Lázaro'],['Jesus Em Tua Presença','Asaph Borba'],['Vem Me Buscar','Jefferson & Suellen'],['Alto Preço','Asaph Borba'],['Consagração','Aline Barros'],['Além do Véu','Igreja Batista Nova Jerusalém'],['Há Um Doce Espírito Aqui','Corinhos Evangélicos'],['Vitória No Deserto','Aline Barros'],['Quão Grande É o Meu Deus','Soraya Moraes'],['Seremos Um','Filhos do Homem'],['Santo Espírito','Laura Souguellis'],['Me Ama','Diante do Trono'],['Há Um Rio','Nívea Soares'],['Jesus Cristo Mudou Meu Viver','Banda & Voz'],['Plano Melhor','Renascer Praise'],['Rendido Estou (part. Fernandinho e Bruna Karla)','Aline Barros'],['Descansarei','Comunidade Evangélica de Maringá'],['1000 Graus','Renascer Praise'],['Nada Temerei','Igreja Batista Atitude Central da Barra'],['Quem É Esse?','Julliany Souza'],['A Bênção (part. Lucas Augustinho)','Aline Barros'],['Estrela da Manhã','Corinhos Evangélicos'],['Se Eu Me Humilhar','Discopraise'],['A Alegria Está No Coração','Corinhos Evangélicos'],['Clamo Jesus','Paulo César Baruk'],['A Boa Parte','Florianópolis House Of Prayer (fhop music)']
+  ];
+  const songs=[];
+  list2027.forEach(([title,artist],i)=>songs.push({id:'SONG-27-'+String(i+1).padStart(2,'0'),title,artist,list:'Repertório IBQN',key:'',youtube:'',spotify:'',notes:''}));
+  listMin.forEach(([title,artist],i)=>songs.push({id:'SONG-MIN-'+String(i+1).padStart(2,'0'),title,artist,list:'Repertório IBQN',key:'',youtube:'',spotify:'',notes:''}));
+  return songs;
+}
+
+function getRegularServicesForMonth(monthName){
+  const mIdx=months.indexOf(monthName);if(mIdx<0)return[];
+  const list=[],dt=new Date(2027,mIdx,1);
+  while(dt.getMonth()===mIdx){
+    const dow=dt.getDay(),dStr=String(dt.getDate()).padStart(2,'0'),mStr=String(mIdx+1).padStart(2,'0'),iso=`2027-${mStr}-${dStr}`;
+    if(dow===0)list.push({id:`REG-${iso}-DOM`,date:iso,name:'Culto de Domingo',timeLabel:'Manhã (10h) e Noite (19h)',type:'regular',dow:0});
+    else if(dow===2)list.push({id:`REG-${iso}-TER`,date:iso,name:'Culto de Terça',timeLabel:'20h',type:'regular',dow:2});
+    else if(dow===4)list.push({id:`REG-${iso}-QUI`,date:iso,name:'Culto de Quinta',timeLabel:'20h',type:'regular',dow:4});
+    dt.setDate(dt.getDate()+1);
+  }
+  return list;
+}
+function getAllServicesForMonth(monthName){
+  const mIdx=months.indexOf(monthName),mStr=String(mIdx+1).padStart(2,'0'),regs=getRegularServicesForMonth(monthName);
+  const specs=(state.specialServices||[]).filter(s=>s.date&&s.date.startsWith(`2027-${mStr}-`)).map(s=>({...s,type:'special',dow:getDayOfWeekIndex(s.date)}));
+  return [...regs,...specs].sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
+}
+function getServiceById(serviceId){
+  for(const m of months){const found=getAllServicesForMonth(m).find(s=>s.id===serviceId);if(found)return found;}
+  return null;
+}
+function getDayOfWeekIndex(iso){if(!iso)return 0;const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d).getDay();}
+function getDayOfWeekName(iso){return weekDays[getDayOfWeekIndex(iso)]||'';}
+
+function seed(){
+  return {
+    open:['Janeiro'],
+    specialServices:[],
+    songs:seedSongs(),
+    members:[],
+    answers:{},
+    schedules:[]
+  };
+}
+
+function normalizeAttendanceMap(rawAtt,fulfilledMembers){
+  const out={};
+  if(rawAtt&&typeof rawAtt==='object'){
+    Object.entries(rawAtt).forEach(([k,v])=>{
+      if(v&&typeof v==='object'){
+        let answer='';
+        if(v.answer==='S'||v.answer==='N')answer=v.answer;
+        else if(v.status==='fulfilled')answer='S';
+        else if(v.status==='unfulfilled')answer='N';
+        out[k]={answer};
+      } else if(typeof v==='string'){
+        const answer=v==='fulfilled'?'S':v==='unfulfilled'?'N':'';
+        out[k]={answer};
+      }
+    });
+  }
+  if(fulfilledMembers&&typeof fulfilledMembers==='object'){
+    Object.entries(fulfilledMembers).forEach(([k,val])=>{if(!out[k]&&val)out[k]={answer:'S'};});
+  }
+  return out;
+}
+function normalizeExecutedSongs(rawEx,rep){
+  const out={morning:{},night:{},single:{}};
+  ['morning','night','single'].forEach(slot=>{
+    const src=rawEx&&rawEx[slot];
+    if(Array.isArray(src))src.forEach(id=>{out[slot][id]='S';});
+    else if(src&&typeof src==='object')Object.entries(src).forEach(([id,val])=>{if(val==='S'||val==='N')out[slot][id]=val;else if(val===true||val===1)out[slot][id]='S';});
+    (rep&&rep[slot]||[]).forEach(id=>{if(!out[slot][id])out[slot][id]='';});
+  });
+  return out;
+}
+function normalizeState(rawObj){
+  const s=rawObj&&typeof rawObj==='object'?rawObj:seed();
+  if(!Array.isArray(s.members))s.members=seed().members;
+  if(!Array.isArray(s.schedules))s.schedules=[];
+  s.schedules=s.schedules.map(sc=>{
+    const rep=sc.repertoire||{};
+    const normRep={morning:Array.isArray(rep.morning)?[...rep.morning]:[],night:Array.isArray(rep.night)?[...rep.night]:[],single:Array.isArray(rep.single)?[...rep.single]:[]};
+    return {...sc,allocations:Array.isArray(sc.allocations)?sc.allocations.map(a=>({code:a.code,role:a.role})):[],attendance:normalizeAttendanceMap(sc.attendance,sc.fulfilledMembers),repertoire:normRep,executedSongs:normalizeExecutedSongs(sc.executedSongs,normRep)};
+  });
+  if(!Array.isArray(s.specialServices))s.specialServices=[];
+  if(!Array.isArray(s.songs)||!s.songs.length)s.songs=seedSongs();
+  s.songs=s.songs.map(song=>({...song,list:'Repertório IBQN'}));
+  if(!Array.isArray(s.open))s.open=['Janeiro'];
+  if(!s.answers||typeof s.answers!=='object')s.answers={};
+  return s;
+}
+function load(){
+  try{
+    const raw=storageGet(key);
+    state=normalizeState(raw?JSON.parse(raw):seed());
+  }catch(e){state=seed();}
+  persist();
+}
+function buildParticipationsDB(){
+  const summaryMap=new Map();
+  (state.members||[]).forEach(m=>summaryMap.set(m.code,{code:m.code,name:m.name,area:m.area,total_escalas:0,cumpridas:0,nao_cumpridas:0,pendentes:0,taxa_cumprimento_pct:0}));
+  const participations=[],songExecutions=[];
+  let pId=1,eId=1;
+  sortSchedules(state.schedules||[]).forEach(sc=>{
+    const svc=getServiceById(sc.serviceId),att=sc.attendance||{};
+    (sc.allocations||[]).forEach(a=>{
+      const k=`${a.code}:${a.role}`,rec=att[k]||{answer:''};
+      const ans=rec.answer==='S'||rec.answer==='N'?rec.answer:'';
+      const mem=getMemberByCode(a.code);
+      participations.push({id:pId++,schedule_id:sc.id,member_code:a.code,member_name:mem?mem.name:a.code,role:a.role,date:sc.date,service_name:svc?svc.name:'Culto',fulfilled:ans,updated_at:new Date().toISOString()});
+      if(!summaryMap.has(a.code))summaryMap.set(a.code,{code:a.code,name:mem?mem.name:a.code,area:mem?mem.area:'—',total_escalas:0,cumpridas:0,nao_cumpridas:0,pendentes:0,taxa_cumprimento_pct:0});
+      const sum=summaryMap.get(a.code);sum.total_escalas++;
+      if(ans==='S')sum.cumpridas++;else if(ans==='N')sum.nao_cumpridas++;else sum.pendentes++;
+    });
+    const rep=sc.repertoire||{},ex=sc.executedSongs||{};
+    ['morning','night','single'].forEach(slot=>(rep[slot]||[]).forEach(songId=>{
+      const sg=getSongById(songId),rawVal=(ex[slot]||{})[songId]||'';
+      songExecutions.push({id:eId++,schedule_id:sc.id,song_id:songId,song_title:sg?sg.title:songId,artist:sg?sg.artist:'',shift_slot:slot,executed:rawVal==='S'||rawVal==='N'?rawVal:''});
+    }));
+  });
+  const summary=[...summaryMap.values()].map(s=>({...s,taxa_cumprimento_pct:s.total_escalas?Number(((s.cumpridas/s.total_escalas)*100).toFixed(1)):0}));
+  return {database:'ibqn_participacoes_2027.sqlite',storage_key:key,db_key:DB_KEY,updated_at:new Date().toISOString(),summary,participations,song_executions:songExecutions};
+}
+function persist(){
+  try{
+    storageSet(key,JSON.stringify(state));
+    storageSet(DB_KEY,JSON.stringify(buildParticipationsDB()));
+  }catch(e){
+    toast('Aviso: limite de armazenamento local atingido. Exporte um backup JSON.','warn');
+  }
+  updateStats();
+  renderParticipationsSummary();
+}
+function toast(msg,type=''){
+  const t=document.getElementById('toast');t.className='toast'+(type?' '+type:'');t.textContent=msg;t.style.display='block';
+  clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.style.display='none',3200);
+}
+function openConfirm(title,message,onOk,okLabel='Confirmar',okClass='danger'){
+  document.getElementById('confirmTitle').textContent=title;document.getElementById('confirmMessage').textContent=message;
+  const okBtn=document.getElementById('confirmOkBtn');okBtn.textContent=okLabel;okBtn.className='btn '+okClass;
+  confirmCallback=onOk;document.getElementById('confirmModal').classList.remove('hidden');
+}
+function closeConfirm(){document.getElementById('confirmModal').classList.add('hidden');confirmCallback=null;}
+document.getElementById('confirmOkBtn').addEventListener('click',()=>{const cb=confirmCallback;closeConfirm();if(typeof cb==='function')cb();});
+
+function letrasUrl(s){return 'https://www.letras.mus.br/?q='+encodeURIComponent(`${s.title} ${s.artist||''}`.trim());}
+function cifraUrl(s){return 'https://www.cifraclub.com.br/?q='+encodeURIComponent(`${s.title} ${s.artist||''}`.trim());}
+function spotifyUrl(s){if(s.spotify&&/^https?:\/\//i.test(s.spotify.trim()))return s.spotify.trim();return 'https://open.spotify.com/search/'+encodeURIComponent(`${s.title||''} ${s.artist||''}`.trim());}
+function youtubeUrl(s){if(s.youtube&&/^https?:\/\//i.test(s.youtube.trim()))return s.youtube.trim();return 'https://www.youtube.com/results?search_query='+encodeURIComponent(`${s.title} ${s.artist||''}`.trim());}
+
+
+const ADMIN_AUTH_KEY = 'ibqn_admin_auth_v1';
+const ADMIN_SESSION_KEY = 'ibqn_admin_session_v1';
+let adminAuthenticated = false;
+let adminAuthMode = 'login';
+
+function hashPass(str){
+  let h = 2166136261;
+  for(let i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+function getStoredAdminHash(){
+  try{ return window.localStorage ? window.localStorage.getItem(ADMIN_AUTH_KEY) : null; }catch(e){ return null; }
+}
+function setStoredAdminHash(h){
+  try{ if(window.localStorage) window.localStorage.setItem(ADMIN_AUTH_KEY, h); }catch(e){}
+}
+function hasAdminSession(){
+  try{ return window.sessionStorage && window.sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'; }catch(e){ return false; }
+}
+function setAdminSession(active){
+  adminAuthenticated = Boolean(active);
+  try{
+    if(window.sessionStorage){
+      if(active) window.sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      else window.sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    }
+  }catch(e){}
+}
+function openAdminAuthModal(mode){
+  const stored = getStoredAdminHash();
+  adminAuthMode = mode || (stored ? 'login' : 'setup');
+  const titleEl = document.getElementById('adminAuthTitle');
+  const confirmField = document.getElementById('adminPassConfirmField');
+  const submitBtn = document.getElementById('adminAuthSubmitBtn');
+  const errEl = document.getElementById('adminAuthError');
+  const p1 = document.getElementById('adminPassInput');
+  const p2 = document.getElementById('adminPassConfirmInput');
+  errEl.style.display = 'none';
+  errEl.textContent = '';
+  p1.value = '';
+  p2.value = '';
+  if(adminAuthMode === 'setup'){
+    titleEl.textContent = 'Definir senha administrativa';
+    confirmField.classList.remove('hidden');
+    submitBtn.textContent = 'Salvar e entrar';
+  } else if(adminAuthMode === 'change'){
+    titleEl.textContent = 'Alterar senha administrativa';
+    confirmField.classList.remove('hidden');
+    submitBtn.textContent = 'Atualizar senha';
+  } else {
+    titleEl.textContent = 'Acesso administrativo';
+    confirmField.classList.add('hidden');
+    submitBtn.textContent = 'Entrar';
+  }
+  document.getElementById('adminAuthModal').classList.remove('hidden');
+  setTimeout(()=>p1.focus(), 40);
+}
+function closeAdminAuthModal(){
+  document.getElementById('adminAuthModal').classList.add('hidden');
+  if(!adminAuthenticated){
+    document.getElementById('memberArea').classList.remove('hidden');
+    document.getElementById('adminArea').classList.add('hidden');
+    document.getElementById('tabMember').classList.add('active');
+    document.getElementById('tabAdmin').classList.remove('active');
+  }
+}
+function submitAdminAuth(){
+  const p1 = (document.getElementById('adminPassInput').value || '').trim();
+  const p2 = (document.getElementById('adminPassConfirmInput').value || '').trim();
+  const errEl = document.getElementById('adminAuthError');
+  const showErr = (msg)=>{ errEl.textContent = msg; errEl.style.display = 'block'; };
+  if(p1.length < 4){ showErr('A senha deve ter pelo menos 4 caracteres.'); return; }
+  if(adminAuthMode === 'setup'){
+    if(p1 !== p2){ showErr('As senhas não coincidem.'); return; }
+    setStoredAdminHash(hashPass(p1));
+    setAdminSession(true);
+    document.getElementById('adminAuthModal').classList.add('hidden');
+    toast('Senha administrativa definida.');
+    switchArea('admin');
+    return;
+  }
+  if(adminAuthMode === 'change'){
+    if(p1 !== p2){ showErr('A nova senha e a confirmação não coincidem.'); return; }
+    setStoredAdminHash(hashPass(p1));
+    document.getElementById('adminAuthModal').classList.add('hidden');
+    toast('Senha administrativa atualizada.');
+    return;
+  }
+  const stored = getStoredAdminHash();
+  if(!stored || hashPass(p1) !== stored){
+    showErr('Senha administrativa incorreta.');
+    return;
+  }
+  setAdminSession(true);
+  document.getElementById('adminAuthModal').classList.add('hidden');
+  toast('Acesso administrativo liberado.');
+  switchArea('admin');
+}
+function openChangeAdminPasswordModal(){
+  if(!adminAuthenticated){ openAdminAuthModal('login'); return; }
+  openAdminAuthModal('change');
+}
+function lockAdminSession(){
+  setAdminSession(false);
+  toast('Sessão administrativa bloqueada.');
+  switchArea('member');
+}
+
+function switchArea(a){
+  if(memberOnlyMode&&a==='admin'){a='member';}
+  if(a==='admin' && !adminAuthenticated){
+    if(hasAdminSession()){ adminAuthenticated = true; }
+    else { openAdminAuthModal(getStoredAdminHash() ? 'login' : 'setup'); return; }
+  }
+  document.getElementById('memberArea').classList.toggle('hidden',a!=='member');
+  document.getElementById('adminArea').classList.toggle('hidden',a!=='admin');
+  document.getElementById('tabMember').classList.toggle('active',a==='member');
+  document.getElementById('tabAdmin').classList.toggle('active',a==='admin');
+  if(a==='admin')renderAdmin();else if(activeMember)renderMemberSchedules();
+}
+function hideMemberSections(){['memberHome','registerSection','memberDashboard','availabilitySection'].forEach(id=>document.getElementById(id).classList.add('hidden'));}
+function showMemberHome(){hideMemberSections();document.getElementById('memberHome').classList.remove('hidden');}
+function showRegister(){hideMemberSections();document.getElementById('registerTitle').textContent='Cadastro do integrante';document.getElementById('registerSection').classList.remove('hidden');clearForm();}
+function cancelRegister(){if(activeMember)showDashboard();else showMemberHome();}
+function clearForm(){
+  ['regName','regBirth','regPhone','regEmail','regStreet','regNumber','regComplement','regDistrict','regZip','regOther'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('regCity').value='Nilópolis';document.getElementById('regArea').value='Vocal';document.getElementById('regVoice').value='';
+  document.querySelectorAll('[name=instrument]').forEach(x=>x.checked=false);toggleVoice();
+}
+function toggleVoice(){document.getElementById('voiceField').classList.toggle('hidden',document.getElementById('regArea').value==='Instrumental');}
+function saveMember(){
+  const name=document.getElementById('regName').value.trim(),phone=document.getElementById('regPhone').value.trim();
+  if(!name||!phone){toast('Informe nome completo e telefone.');return;}
+  const nextNum=Math.max(0,...state.members.map(m=>Number(String(m.code).split('-').pop())||0))+1;
+  const code=activeMember?activeMember.code:'IBQN-2027-'+String(nextNum).padStart(3,'0');
+  const m={code,name,phone,email:document.getElementById('regEmail').value.trim(),birth:document.getElementById('regBirth').value,area:document.getElementById('regArea').value,voice:document.getElementById('regVoice').value,instruments:[...document.querySelectorAll('[name=instrument]:checked')].map(x=>x.value),other:document.getElementById('regOther').value.trim(),address:{street:document.getElementById('regStreet').value.trim(),number:document.getElementById('regNumber').value.trim(),complement:document.getElementById('regComplement').value.trim(),district:document.getElementById('regDistrict').value.trim(),city:document.getElementById('regCity').value.trim()||'Nilópolis',zip:document.getElementById('regZip').value.trim()}};
+  const i=state.members.findIndex(x=>x.code===code);if(i>=0)state.members[i]=m;else state.members.push(m);
+  activeMember=m;persist();toast('Cadastro salvo. Seu código é '+code);showDashboard();
+}
+function enterMember(){
+  const code=document.getElementById('memberCode').value.trim().toUpperCase();
+  const m=state.members.find(x=>x.code===code);
+  if(!m){toast('Código não encontrado. Cadastre um integrante em "Primeiro acesso / cadastro".');return;}
+  activeMember=m;openMemberScheduleId=null;showDashboard();
+}
+function showDashboard(){
+  hideMemberSections();document.getElementById('memberDashboard').classList.remove('hidden');
+  document.getElementById('welcomeName').textContent='Olá, '+activeMember.name.split(' ')[0]+'!';
+  document.getElementById('welcomeCode').textContent='Código: '+activeMember.code+' · '+activeMember.area;
+  document.getElementById('myResponses').textContent=Object.keys(state.answers).filter(k=>k.startsWith(activeMember.code+'|')).length;
+  document.getElementById('myMonths').textContent=state.open.length;renderMemberSchedules();
+}
+function editMember(){
+  hideMemberSections();document.getElementById('registerTitle').textContent='Editar meus dados';document.getElementById('registerSection').classList.remove('hidden');
+  const m=activeMember;
+  ['regName','regPhone','regEmail','regBirth','regOther'].forEach(id=>{const prop=id.replace('reg','').toLowerCase();document.getElementById(id).value=m[prop]||'';});
+  document.getElementById('regArea').value=m.area||'Vocal';document.getElementById('regVoice').value=m.voice||'';
+  const a=m.address||{};
+  document.getElementById('regStreet').value=a.street||'';document.getElementById('regNumber').value=a.number||'';document.getElementById('regComplement').value=a.complement||'';document.getElementById('regDistrict').value=a.district||'';document.getElementById('regCity').value=a.city||'Nilópolis';document.getElementById('regZip').value=a.zip||'';
+  document.querySelectorAll('[name=instrument]').forEach(x=>x.checked=(m.instruments||[]).includes(x.value));toggleVoice();
+}
+function logoutMember(){activeMember=null;openMemberScheduleId=null;pending={};document.getElementById('memberCode').value='';showMemberHome();}
+function fillMonthSelect(id){const el=document.getElementById(id);if(el)el.innerHTML=months.map(m=>`<option>${m}</option>`).join('');}
+function showAvailability(){hideMemberSections();document.getElementById('availabilitySection').classList.remove('hidden');fillMonthSelect('memberMonth');document.getElementById('memberMonth').value=state.open[0]||'Janeiro';renderAvailability();}
+function renderAvailability(){
+  const m=document.getElementById('memberMonth').value,el=document.getElementById('availabilityContent'),status=document.getElementById('memberMonthStatus');
+  if(!state.open.includes(m)){status.innerHTML='<span class="badge closed">Fechado</span>';el.innerHTML='<div class="empty">🔒<br><strong>Este mês ainda não foi liberado.</strong></div>';return;}
+  status.innerHTML='<span class="badge open">Recebendo respostas</span>';
+  const services=getAllServicesForMonth(m);
+  el.innerHTML=services.map(s=>{
+    const k=`${activeMember.code}|${s.id}`,val=pending[k]!==undefined?pending[k]:(state.answers[k]||''),isSpec=s.type==='special';
+    return `<div class="daycard ${isSpec?'is-special':'is-regular'}"><div class="daytitle"><span>${formatDateBR(s.date)} · ${getDayOfWeekName(s.date)} — ${esc(s.name)}</span><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span></div><div class="daysub">${esc(s.timeLabel)}</div><div class="choices">${['Disponível','Indisponível','Talvez'].map(v=>`<button class="choice ${val===v?'selected':''}" data-v="${v}" onclick="pick('${k}','${v}',this)">${v}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+function pick(k,v,btn){pending[k]=v;btn.parentElement.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');}
+function saveAvailability(){
+  const m=document.getElementById('memberMonth').value;if(!state.open.includes(m)){toast('Este mês está fechado.');return;}
+  const validIds=new Set(getAllServicesForMonth(m).map(s=>s.id));
+  Object.keys(pending).forEach(k=>{const [code,svcId]=k.split('|');if(code===activeMember.code&&validIds.has(svcId))state.answers[k]=pending[k];});
+  persist();pending={};renderAvailability();toast('Disponibilidades salvas com sucesso!');
+}
+function backDashboard(){pending={};showDashboard();}
+
+function exportBackupJSON(){
+  const payload={version:'ibqn_escalas_2027_auth_v19_prod',exportedAt:new Date().toISOString(),state};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8;'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='IBQN_backup_2027.json';a.click();URL.revokeObjectURL(url);toast('Backup JSON exportado.');
+}
+function exportParticipationsDBJSON(){
+  const blob=new Blob([JSON.stringify(buildParticipationsDB(),null,2)],{type:'application/json;charset=utf-8;'});const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='ibqn_participacoes_db_v1.json';a.click();URL.revokeObjectURL(url);toast('Banco de participações JSON exportado.');
+}
+function importBackupJSON(ev){
+  const file=ev.target.files&&ev.target.files[0];ev.target.value='';if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(String(reader.result||'')),nextState=parsed&&parsed.state?parsed.state:parsed;
+      if(!nextState||!Array.isArray(nextState.members)){toast('Arquivo JSON inválido.','danger');return;}
+      openConfirm('Importar backup JSON',`Isso substituirá os dados atuais em ${key} pelos dados de "${file.name}".`,()=>{state=normalizeState(nextState);closeBuilder();persist();renderAdmin();toast('Backup JSON importado com sucesso!');},'Importar','warn');
+    }catch(e){toast('Não foi possível ler o JSON.','danger');}
+  };
+  reader.readAsText(file);
+}
+
+function toggleSpecialServiceForm(){
+  const box=document.getElementById('specialServiceBox');
+  if(!box.classList.contains('hidden')&&!editingSpecialId){cancelSpecialServiceForm();return;}
+  editingSpecialId=null;document.getElementById('specialFormTitle').textContent='Novo culto / evento especial';
+  const mStr=String(months.indexOf(document.getElementById('schedMonth').value||'Janeiro')+1).padStart(2,'0');
+  document.getElementById('specDate').value=`2027-${mStr}-01`;document.getElementById('specName').value='';document.getElementById('specTime').value='20h';
+  box.classList.remove('hidden');document.getElementById('specName').focus();
+}
+function editSpecialService(id){
+  const s=(state.specialServices||[]).find(x=>x.id===id);if(!s)return;
+  editingSpecialId=id;document.getElementById('specialFormTitle').textContent='Editar culto / evento especial';
+  document.getElementById('specDate').value=s.date;document.getElementById('specName').value=s.name;document.getElementById('specTime').value=s.timeLabel;
+  document.getElementById('specialServiceBox').classList.remove('hidden');
+}
+function cancelSpecialServiceForm(){editingSpecialId=null;document.getElementById('specialServiceBox').classList.add('hidden');}
+function saveSpecialService(){
+  const date=document.getElementById('specDate').value,name=document.getElementById('specName').value.trim(),timeLabel=document.getElementById('specTime').value.trim();
+  if(!date||!name||!timeLabel){toast('Preencha data, nome do culto e horário.','warn');return;}
+  if(!date.startsWith('2027-')){toast('A data do culto precisa estar no ano de 2027.','danger');return;}
+  if(editingSpecialId){const idx=state.specialServices.findIndex(x=>x.id===editingSpecialId);if(idx>=0){state.specialServices[idx]={...state.specialServices[idx],date,name,timeLabel};state.schedules.forEach(sc=>{if(sc.serviceId===editingSpecialId)sc.date=date;});toast('Culto especial atualizado.');}}
+  else{state.specialServices.push({id:'SPEC-'+Date.now(),date,name,timeLabel});toast(`Culto "${name}" criado para ${formatDateBR(date)}.`);}
+  document.getElementById('schedMonth').value=getMonthNameFromISO(date);cancelSpecialServiceForm();persist();renderServicesGrid();renderAdminSchedules();renderReport();
+}
+function askDeleteSpecialService(id){
+  const s=(state.specialServices||[]).find(x=>x.id===id);if(!s)return;
+  openConfirm('Excluir culto especial',`Tem certeza que deseja excluir "${s.name}" (${formatDateBR(s.date)})?`,()=>{state.specialServices=state.specialServices.filter(x=>x.id!==id);state.schedules=state.schedules.filter(sc=>sc.serviceId!==id);if(activeServiceId===id)closeBuilder();persist();renderServicesGrid();renderAdminSchedules();renderReport();toast('Culto especial excluído.');},'Excluir','danger');
+}
+
+function formatDateBR(iso){if(!iso)return '';const [y,m,d]=iso.split('-');return `${d}/${m}/${y}`;}
+function getMonthNameFromISO(iso){if(!iso)return '';return months[Number(iso.split('-')[1])-1]||'';}
+function getMemberByCode(code){return state.members.find(x=>x.code===code);}
+function getAvailabilityStatus(code,serviceId){return (!code||!serviceId)?'':(state.answers[`${code}|${serviceId}`]||'');}
+function availBadgeSimple(st){const cls=st==='Disponível'?'avail':st==='Talvez'?'maybe':st==='Indisponível'?'unavail':'none';return `<span class="badge ${cls}">${st||'Não respondeu'}</span>`;}
+function isVocalRole(role){return VOCAL_ROLES.includes(role)||String(role||'').toLowerCase().includes('vocal');}
+function isCurrentBuilderLocked(){if(!editingScheduleId)return false;const s=state.schedules.find(x=>x.id===editingScheduleId);return Boolean(s&&s.status==='published');}
+function countSongsInSchedule(rep,svc){if(!rep)return 0;return isSundayService(svc)?(rep.morning||[]).length+(rep.night||[]).length:(rep.single||[]).length;}
+function countMemberMonthSchedules(code,monthName){const mIdx=months.indexOf(monthName);if(mIdx<0)return 0;const prefix=`2027-${String(mIdx+1).padStart(2,'0')}-`;return state.schedules.filter(s=>s.date&&s.date.startsWith(prefix)&&(s.allocations||[]).some(a=>a.code===code)).length;}
+function getMemberRoleOptions(m){
+  const opts=[];
+  if(m.area==='Vocal'||m.area==='Vocal e instrumental'){if(m.voice&&m.voice!=='Não sei informar')opts.push({group:'Vocal',value:m.voice});VOCAL_ROLES.forEach(v=>{if(!opts.some(o=>o.value===v))opts.push({group:'Vocal',value:v});});}
+  if(m.area==='Instrumental'||m.area==='Vocal e instrumental'){(m.instruments||[]).forEach(i=>{if(!opts.some(o=>o.value===i))opts.push({group:'Instrumental',value:i});});INST_ROLES.forEach(i=>{if(!opts.some(o=>o.value===i))opts.push({group:'Instrumental',value:i});});if(m.other&&!opts.some(o=>o.value===m.other))opts.push({group:'Instrumental',value:m.other});}
+  if(!opts.length)opts.push({group:'Vocal',value:'Vocal / Apoio'});return opts;
+}
+function getMemberConflicts(code){return draftAllocations.filter(a=>a.code===code).map(a=>a.role);}
+function renderConflictSummaryBanner(){
+  const banner=document.getElementById('builderConflictBanner');if(!banner)return;
+  const counts={};draftAllocations.forEach(a=>{if(!counts[a.code])counts[a.code]=[];counts[a.code].push(a.role);});
+  const conflicts=Object.entries(counts).filter(([,roles])=>roles.length>1);
+  if(!conflicts.length){banner.classList.add('hidden');banner.innerHTML='';return;}
+  banner.classList.remove('hidden');
+  banner.innerHTML=`⚠️ <strong>Atenção — conflito de funções neste culto:</strong> ${conflicts.map(([code,roles])=>`<strong>${esc(getMemberByCode(code)?.name||code)}</strong> está em <strong>${roles.map(esc).join(' + ')}</strong>`).join('; ')}.`;
+}
+function countUnavailableInSchedule(serviceId,allocs){return [...new Set((allocs||[]).map(a=>a.code))].filter(code=>getAvailabilityStatus(code,serviceId)==='Indisponível').length;}
+
+function renderServicesGrid(){
+  const mName=document.getElementById('schedMonth').value||'Janeiro',typeFilter=document.getElementById('schedTypeFilter')?.value||'all',el=document.getElementById('openServicesGrid');
+  let services=getAllServicesForMonth(mName);
+  if(typeFilter==='sundays')services=services.filter(s=>s.type==='regular'&&s.dow===0);
+  else if(typeFilter==='midweek')services=services.filter(s=>s.type==='regular'&&(s.dow===2||s.dow===4));
+  else if(typeFilter==='special')services=services.filter(s=>s.type==='special');
+  if(!services.length){el.innerHTML='<div class="empty" style="grid-column:1/-1">Nenhum culto encontrado para o filtro selecionado.</div>';return;}
+  el.innerHTML=services.map(svc=>{
+    const existing=state.schedules.find(s=>s.serviceId===svc.id),allocs=existing?(existing.allocations||[]):[];
+    const vCount=allocs.filter(a=>isVocalRole(a.role)).length,iCount=allocs.filter(a=>!isVocalRole(a.role)).length,songCount=existing?countSongsInSchedule(existing.repertoire,svc):0,unavailInSched=existing?countUnavailableInSchedule(svc.id,allocs):0;
+    let statusClass='is-empty',badgeHtml='<span class="badge closed">Em aberto</span>';
+    if(existing){if(existing.status==='published'){statusClass='is-pub';badgeHtml='<span class="badge open">Publicada</span>';}else{statusClass='is-draft';badgeHtml='<span class="badge warn">Rascunho</span>';}}
+    const availCount=state.members.filter(m=>getAvailabilityStatus(m.code,svc.id)==='Disponível').length,isSpec=svc.type==='special';
+    return `<div class="open-slot-card ${statusClass}"><div class="open-slot-head"><div><div class="open-slot-title">${formatDateBR(svc.date)} · ${getDayOfWeekName(svc.date)}</div><div class="open-slot-name">${esc(svc.name)}</div><div class="open-slot-sub">${esc(svc.timeLabel)}</div></div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span>${badgeHtml}</div></div><div class="coverage-row"><span class="cov-pill ${vCount>0?'vocal':'zero'}">Vocais: ${vCount}</span><span class="cov-pill ${iCount>0?'inst':'zero'}">Instrumentos: ${iCount}</span><span class="cov-pill ${songCount>0?'song':'zero'}">Músicas: ${songCount}</span>${unavailInSched>0?`<span class="cov-pill warn">⚠️ ${unavailInSched} indisponível</span>`:''}</div><div class="muted" style="font-size:12px">${availCount} integrante(s) disponível(is)</div><div class="card-actions"><button class="btn small ${existing?'secondary':'outline'}" onclick="${existing?`editSchedule('${existing.id}')`:`openServiceForSchedule('${svc.id}')`}">${existing?(existing.status==='published'?'Visualizar (travada)':'Editar rascunho'):'Abrir / Montar escala'}</button>${existing?`<button class="btn small rehearsal" onclick="openRehearsal('${existing.id}')">🎸 Modo Ensaio</button>`:''}${isSpec?`<button class="btn small secondary" onclick="editSpecialService('${svc.id}')">Editar culto</button><button class="btn small danger" onclick="askDeleteSpecialService('${svc.id}')">Excluir</button>`:''}</div></div>`;
+  }).join('');
+}
+
+function populateQuickServiceSwitch(){
+  const sel=document.getElementById('quickServiceSwitch');if(!sel)return;
+  const mName=document.getElementById('schedMonth').value||getMonthNameFromISO(getServiceById(activeServiceId)?.date)||'Janeiro';
+  sel.innerHTML=getAllServicesForMonth(mName).map(svc=>{const hasSc=state.schedules.some(s=>s.serviceId===svc.id);return `<option value="${svc.id}" ${svc.id===activeServiceId?'selected':''}>${formatDateBR(svc.date)} · ${svc.name} (${svc.timeLabel})${hasSc?' [Escala]':''}</option>`;}).join('');
+}
+function switchBuilderService(serviceId){if(!serviceId||serviceId===activeServiceId)return;const existing=state.schedules.find(s=>s.serviceId===serviceId);if(existing)editSchedule(existing.id);else openServiceForSchedule(serviceId);}
+
+function openServiceForSchedule(serviceId){
+  const svc=getServiceById(serviceId);if(!svc)return;
+  activeServiceId=serviceId;editingScheduleId=null;draftAllocations=[];draftAttendance={};draftRepertoire={morning:[],night:[],single:[]};draftExecutedSongs={morning:{},night:{},single:{}};sundaySongShift='morning';
+  document.getElementById('schedObs').value='';document.getElementById('schedAvailFilter').value='all';document.getElementById('pickerSearch').value='';document.getElementById('builderRepAlertBanner').classList.add('hidden');
+  document.getElementById('scheduleBuilderBox').classList.remove('hidden');
+  populateQuickServiceSwitch();renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();renderRepertoireBuilder();
+  document.getElementById('scheduleBuilderBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function editSchedule(id){
+  const s=state.schedules.find(x=>x.id===id);if(!s)return;
+  activeServiceId=s.serviceId;editingScheduleId=id;
+  draftAllocations=(s.allocations||[]).map(a=>({code:a.code,role:a.role}));
+  draftAttendance=normalizeAttendanceMap(s.attendance,s.fulfilledMembers);
+  const rep=s.repertoire||{};draftRepertoire={morning:[...(rep.morning||[])],night:[...(rep.night||[])],single:[...(rep.single||[])]};
+  draftExecutedSongs=normalizeExecutedSongs(s.executedSongs,draftRepertoire);
+  sundaySongShift=(rep.morning||[]).length===0&&(rep.night||[]).length>0?'night':'morning';
+  document.getElementById('schedObs').value=s.obs||'';document.getElementById('builderRepAlertBanner').classList.add('hidden');
+  document.getElementById('scheduleBuilderBox').classList.remove('hidden');
+  populateQuickServiceSwitch();renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();renderRepertoireBuilder();
+  document.getElementById('scheduleBuilderBox').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeBuilder(){activeServiceId=null;editingScheduleId=null;draftAllocations=[];draftAttendance={};draftRepertoire={morning:[],night:[],single:[]};draftExecutedSongs={morning:{},night:{},single:{}};sundaySongShift='morning';document.getElementById('scheduleBuilderBox').classList.add('hidden');}
+
+function copyRepertoireFromAnotherSchedule(){
+  if(isCurrentBuilderLocked()){toast('Escala publicada. Reverta para rascunho antes de copiar músicas.','warn');return;}
+  const donors=state.schedules.filter(s=>s.id!==editingScheduleId&&countSongsInSchedule(s.repertoire,getServiceById(s.serviceId))>0);
+  if(!donors.length){toast('Nenhum outro culto possui músicas cadastradas para copiar.','warn');return;}
+  const donor=donors[donors.length-1],donorSvc=getServiceById(donor.serviceId),targetSvc=getServiceById(activeServiceId),rep=donor.repertoire||{};
+  if(isSundayService(targetSvc)){
+    (rep.morning||[]).concat(rep.single||[]).forEach(id=>{if(!draftRepertoire.night.includes(id)&&!draftRepertoire.morning.includes(id))draftRepertoire.morning.push(id);});
+    (rep.night||[]).forEach(id=>{if(!draftRepertoire.morning.includes(id)&&!draftRepertoire.night.includes(id))draftRepertoire.night.push(id);});
+  } else {
+    (rep.single||[]).concat(rep.morning||[],rep.night||[]).forEach(id=>{if(!draftRepertoire.single.includes(id))draftRepertoire.single.push(id);});
+  }
+  draftExecutedSongs=normalizeExecutedSongs(draftExecutedSongs,draftRepertoire);
+  renderRepertoireBuilder();toast(`Músicas copiadas de ${donorSvc?donorSvc.name:'outro culto'} (${formatDateBR(donor.date)}).`);
+}
+
+function renderBuilderHeaderAndActions(){
+  const svc=getServiceById(activeServiceId),existing=editingScheduleId?state.schedules.find(x=>x.id===editingScheduleId):null,locked=Boolean(existing&&existing.status==='published');
+  if(svc){document.getElementById('builderHeading').textContent=`${svc.name} — ${formatDateBR(svc.date)} (${getDayOfWeekName(svc.date)})`;document.getElementById('builderSubheading').textContent=`${svc.timeLabel} · ${svc.type==='special'?'Culto especial':'Culto regular'}`;document.getElementById('previewLabel').textContent=`Prévia ao vivo da escala (${svc.name})`;}
+  document.getElementById('schedObs').disabled=locked;document.getElementById('builderLockBanner').classList.toggle('hidden',!locked);
+  const badgeEl=document.getElementById('builderStatusBadge'),actionsEl=document.getElementById('builderActions');
+  if(existing){
+    if(locked){
+      badgeEl.innerHTML='<span class="badge open">Publicada (travada)</span>';
+      actionsEl.innerHTML=`<button class="btn rehearsal" onclick="openRehearsal('${existing.id}')">🎸 Abrir Modo Ensaio</button><button class="btn whatsapp" onclick="copyScheduleWhatsApp('${existing.id}')">📋 Copiar para WhatsApp</button><button class="btn warn" onclick="revertSchedule('${existing.id}')">Reverter para rascunho</button><button class="btn danger" onclick="askDeleteSchedule('${existing.id}')">Excluir</button><button class="btn secondary" onclick="closeBuilder()">Fechar montador</button>`;
+    } else {
+      const canPublish=draftAllocations.length>0;
+      badgeEl.innerHTML='<span class="badge warn">Rascunho</span>';
+      actionsEl.innerHTML=`<button class="btn" onclick="saveSchedule()">Salvar alterações no rascunho</button><button class="btn success" onclick="publishSchedule('${existing.id}')" ${canPublish?'':'disabled'}>Publicar</button><button class="btn rehearsal" onclick="openRehearsal('${existing.id}')">🎸 Abrir Modo Ensaio</button><button class="btn danger" onclick="askDeleteSchedule('${existing.id}')">Excluir</button><button class="btn secondary" onclick="closeBuilder()">Fechar montador</button>`;
+    }
+  } else {
+    badgeEl.innerHTML='<span class="badge closed">Nova escala</span>';
+    actionsEl.innerHTML=`<button class="btn" onclick="saveSchedule()">Salvar como rascunho</button><button class="btn secondary" onclick="closeBuilder()">Fechar montador</button>`;
+  }
+  renderConflictSummaryBanner();
+}
+
+/* ==================== PRESENÇA S / N (SOMENTE ADM) ==================== */
+function setDraftAttendanceAnswer(code,role,answer){
+  const k=`${code}:${role}`,nextAns=answer==='S'||answer==='N'?answer:'';
+  draftAttendance[k]={answer:nextAns};
+  renderAllocatedPreview();
+}
+function setSavedAttendanceAnswer(scheduleId,code,role,answer){
+  const s=state.schedules.find(x=>x.id===scheduleId);if(!s)return;
+  s.attendance=s.attendance||{};const k=`${code}:${role}`,nextAns=answer==='S'||answer==='N'?answer:'';
+  s.attendance[k]={answer:nextAns};
+  persist();renderAdminSchedules();
+}
+function renderAttendanceControlsHTML(code,role,rec,options={}){
+  const ans=rec&&rec.answer?rec.answer:'';
+  const isDraft=Boolean(options.isDraft),sid=options.scheduleId||'';
+  const onS=isDraft?`setDraftAttendanceAnswer('${esc(code)}','${esc(role)}','S')`:`setSavedAttendanceAnswer('${esc(sid)}','${esc(code)}','${esc(role)}','S')`;
+  const onN=isDraft?`setDraftAttendanceAnswer('${esc(code)}','${esc(role)}','N')`:`setSavedAttendanceAnswer('${esc(sid)}','${esc(code)}','${esc(role)}','N')`;
+  const onP=isDraft?`setDraftAttendanceAnswer('${esc(code)}','${esc(role)}','')`:`setSavedAttendanceAnswer('${esc(sid)}','${esc(code)}','${esc(role)}','')`;
+  return `<div class="att-controls"><span class="muted" style="font-size:11px;font-weight:700">Escala:</span><div class="sn-group"><button type="button" class="sn-btn ${ans==='S'?'is-s':''}" onclick="${onS}" title="Sim — cumpriu">S</button><button type="button" class="sn-btn ${ans==='N'?'is-n':''}" onclick="${onN}" title="Não — não cumpriu">N</button><button type="button" class="sn-btn ${ans===''?'is-p':''}" onclick="${onP}" title="Pendente">—</button></div></div>`;
+}
+
+function addAllocation(code){
+  if(isCurrentBuilderLocked()){toast('Escala publicada. Reverta para rascunho antes de alterar.','warn');return;}
+  const role=(document.getElementById('roleSel_'+code)||{}).value||'Vocal / Apoio',m=getMemberByCode(code),name=m?m.name:code;
+  if(draftAllocations.some(a=>a.code===code&&a.role===role)){toast(`${name} já está alocado(a) em "${role}".`,'danger');return;}
+  const existingRoles=getMemberConflicts(code),st=getAvailabilityStatus(code,activeServiceId);
+  const commitAdd=()=>{
+    draftAllocations.push({code,role});
+    if(!draftAttendance[`${code}:${role}`])draftAttendance[`${code}:${role}`]={answer:''};
+    toast(existingRoles.length?`Conflito registrado: ${name} acumula ${existingRoles.join(' + ')} + ${role}.`:`${name} alocado(a) como ${role}.`,existingRoles.length?'warn':'');
+    renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();
+  };
+  if(existingRoles.length){openConfirm('⚠️ Conflito de função neste culto',`${name} já está em: ${existingRoles.join(', ')}. Adicionar "${role}"?`,commitAdd,'Confirmar mesmo assim','warn');return;}
+  if(st==='Indisponível'){openConfirm('Integrante indisponível',`${name} marcou INDISPONÍVEL. Alocar mesmo assim?`,commitAdd,'Alocar mesmo assim','warn');return;}
+  commitAdd();
+}
+function removeAllocation(code,role){
+  if(isCurrentBuilderLocked()){toast('Escala publicada. Reverta para rascunho antes de remover.','warn');return;}
+  draftAllocations=draftAllocations.filter(a=>!(a.code===code&&a.role===role));
+  renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();
+}
+function renderScheduleMembersAllocator(){
+  const box=document.getElementById('schedMembersList');if(!box)return;
+  const locked=isCurrentBuilderLocked(),filter=document.getElementById('schedAvailFilter').value||'all',svc=getServiceById(activeServiceId),mName=svc?getMonthNameFromISO(svc.date):(document.getElementById('schedMonth').value||'Janeiro');
+  const list=state.members.filter(m=>{if(!activeServiceId||filter==='all')return true;const st=getAvailabilityStatus(m.code,activeServiceId);return filter==='avail'?st==='Disponível':(st==='Disponível'||st==='Talvez');});
+  box.innerHTML=list.length?list.map(m=>{
+    const st=getAvailabilityStatus(m.code,activeServiceId),roles=getMemberConflicts(m.code),hasConflict=roles.length>1,monthCount=countMemberMonthSchedules(m.code,mName);
+    const optHtml=getMemberRoleOptions(m).map(o=>`<option value="${esc(o.value)}">${esc(o.value)} (${o.group})</option>`).join('');
+    const cBadge=roles.length?`<span class="badge ${hasConflict?'unavail':'warn'}">${hasConflict?'Conflito: ':'Já em: '}${roles.map(esc).join(' + ')}</span>`:'';
+    return `<div class="alloc-row ${st==='Indisponível'?'is-unavail':''} ${hasConflict?'has-conflict':''}"><div class="alloc-info"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>${esc(m.name)}</strong>${availBadgeSimple(st)}<span class="badge">${monthCount} no mês</span>${cBadge}</div><div class="muted" style="font-size:11.5px;margin-top:2px">${esc(m.code)} · ${esc(m.area)}</div></div><div class="alloc-controls"><select id="roleSel_${esc(m.code)}" ${locked?'disabled':''}>${optHtml}</select><button class="btn small" onclick="addAllocation('${esc(m.code)}')" ${locked?'disabled':''}>+ Adicionar</button></div></div>`;
+  }).join(''):'<div class="empty" style="padding:14px">Nenhum integrante corresponde ao filtro.</div>';
+}
+function renderAllocatedPreview(){
+  const el=document.getElementById('schedAllocatedPreview');if(!el)return;
+  const locked=isCurrentBuilderLocked(),vocals=draftAllocations.filter(a=>isVocalRole(a.role)),insts=draftAllocations.filter(a=>!isVocalRole(a.role));
+  const fmt=arr=>arr.length?arr.map(a=>{const m=getMemberByCode(a.code),isDup=getMemberConflicts(a.code).length>1,rec=draftAttendance[`${a.code}:${a.role}`]||{answer:''};return `<div class="role-item"><div class="role-item-top"><div><span class="role-tag">${esc(a.role)}</span>${esc(m?m.name:a.code)}${isDup?'<span class="badge warn" style="margin-left:4px">2+ funções</span>':''}</div><button class="remove-x" onclick="removeAllocation('${esc(a.code)}','${esc(a.role)}')" ${locked?'disabled':''}>Remover</button></div>${renderAttendanceControlsHTML(a.code,a.role,rec,{isDraft:true})}</div>`;}).join(''):'<div class="muted" style="font-size:12px">Ninguém alocado.</div>';
+  el.innerHTML=`<div class="role-box"><div class="role-box-title">Equipe Vocal (${vocals.length})</div>${fmt(vocals)}</div><div class="role-box"><div class="role-box-title">Equipe Instrumental (${insts.length})</div>${fmt(insts)}</div>`;
+}
+function saveSchedule(){
+  if(isCurrentBuilderLocked()){toast('Reverta a escala para rascunho antes de salvar.','warn');return;}
+  const svc=getServiceById(activeServiceId);if(!svc)return;
+  if(!draftAllocations.length){toast('Adicione pelo menos um integrante à escala.');return;}
+  const obs=document.getElementById('schedObs').value.trim(),allocations=draftAllocations.map(a=>({code:a.code,role:a.role})),attendance={};
+  allocations.forEach(a=>{const k=`${a.code}:${a.role}`,rec=draftAttendance[k]||{answer:''},ans=rec.answer==='S'||rec.answer==='N'?rec.answer:'';attendance[k]={answer:ans};});
+  const repertoire={morning:[...draftRepertoire.morning],night:[...draftRepertoire.night],single:[...draftRepertoire.single]},executedSongs=normalizeExecutedSongs(draftExecutedSongs,repertoire);
+  if(editingScheduleId){const idx=state.schedules.findIndex(s=>s.id===editingScheduleId);if(idx>=0){state.schedules[idx]={...state.schedules[idx],serviceId:svc.id,date:svc.date,allocations,attendance,repertoire,executedSongs,obs};toast('Rascunho atualizado com sucesso.');}}
+  else{const newId='ESC-'+Date.now();state.schedules.push({id:newId,serviceId:svc.id,date:svc.date,allocations,attendance,repertoire,executedSongs,obs,status:'draft'});editingScheduleId=newId;toast('Escala salva como rascunho.');}
+  persist();populateQuickServiceSwitch();renderBuilderHeaderAndActions();renderServicesGrid();renderAdminSchedules();
+}
+function publishSchedule(id){
+  const s=state.schedules.find(x=>x.id===id);if(!s)return;
+  if(!(s.allocations||[]).length){toast('A escala precisa ter pelo menos 1 integrante.','danger');return;}
+  const svc=getServiceById(s.serviceId),songCount=countSongsInSchedule(s.repertoire,svc);
+  const doPublish=()=>{s.status='published';persist();if(editingScheduleId===id){renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();renderRepertoireBuilder();}renderServicesGrid();renderAdminSchedules();toast('Escala publicada e travada para edição!');};
+  if(songCount===0){openConfirm('Publicar sem músicas?','Este culto ainda não tem músicas associadas no repertório. Deseja publicar mesmo assim?',doPublish,'Publicar sem músicas','warn');return;}
+  doPublish();
+}
+function revertSchedule(id){const s=state.schedules.find(x=>x.id===id);if(!s)return;s.status='draft';persist();if(editingScheduleId===id){renderBuilderHeaderAndActions();renderScheduleMembersAllocator();renderAllocatedPreview();renderRepertoireBuilder();}renderServicesGrid();renderAdminSchedules();toast('Escala revertida para rascunho.');}
+function askDeleteSchedule(id){openConfirm('Excluir escala','Tem certeza que deseja excluir esta escala?',()=>{state.schedules=state.schedules.filter(x=>x.id!==id);if(editingScheduleId===id)closeBuilder();if(openMemberScheduleId===id)openMemberScheduleId=null;if(openRehearsalScheduleId===id)openRehearsalScheduleId=null;persist();renderServicesGrid();renderAdminSchedules();toast('Escala excluída.');},'Excluir','danger');}
+function sortSchedules(list){return [...list].sort((a,b)=>a.date.localeCompare(b.date));}
+function renderTeamColumnsHTML(allocs,options={}){
+  const showAdmin=Boolean(options.isAdmin),scheduleId=options.scheduleId||'',att=options.attendance||{};
+  const vocals=allocs.filter(a=>isVocalRole(a.role)),insts=allocs.filter(a=>!isVocalRole(a.role));
+  const fmt=arr=>arr.length?arr.map(a=>{const m=getMemberByCode(a.code),rec=att[`${a.code}:${a.role}`]||{answer:''};return `<div class="role-item"><div class="role-item-top"><div><span class="role-tag">${esc(a.role)}</span>${esc(m?m.name:a.code)}</div></div>${showAdmin?renderAttendanceControlsHTML(a.code,a.role,rec,{isDraft:false,scheduleId}):''}</div>`;}).join(''):'<div class="muted" style="font-size:12px">Nenhum</div>';
+  return `<div class="role-cols"><div class="role-box"><div class="role-box-title">Equipe Vocal (${vocals.length})</div>${fmt(vocals)}</div><div class="role-box"><div class="role-box-title">Equipe Instrumental (${insts.length})</div>${fmt(insts)}</div></div>`;
+}
+
+/* ==================== REPERTÓRIO, EXCLUSÃO MÚTUA & ALERTA NO MÊS ==================== */
+function getSongById(id){return (state.songs||[]).find(s=>s.id===id);}
+function isSundayService(svc){return Boolean(svc&&svc.type==='regular'&&svc.dow===0);}
+function setSundaySongShift(shift){sundaySongShift=shift==='night'?'night':'morning';renderRepertoireBuilder();}
+function toggleSongForm(){const box=document.getElementById('songFormBox');if(!box.classList.contains('hidden')&&!editingSongId){cancelSongForm();return;}editingSongId=null;document.getElementById('songFormTitle').textContent='Nova música';['songTitle','songArtist','songKey','songSpotify','songYoutube','songNotes'].forEach(id=>document.getElementById(id).value='');box.classList.remove('hidden');}
+function editSong(id){const s=getSongById(id);if(!s)return;editingSongId=id;document.getElementById('songFormTitle').textContent='Editar música';document.getElementById('songTitle').value=s.title||'';document.getElementById('songArtist').value=s.artist||'';document.getElementById('songKey').value=s.key||'';document.getElementById('songSpotify').value=s.spotify||'';document.getElementById('songYoutube').value=s.youtube||'';document.getElementById('songNotes').value=s.notes||'';document.getElementById('songFormBox').classList.remove('hidden');}
+function cancelSongForm(){editingSongId=null;document.getElementById('songFormBox').classList.add('hidden');}
+function saveSong(){
+  const title=document.getElementById('songTitle').value.trim();if(!title){toast('Informe o título da música.','warn');return;}
+  const song={id:editingSongId||'SONG-'+Date.now(),title,artist:document.getElementById('songArtist').value.trim(),list:'Repertório IBQN',key:document.getElementById('songKey').value.trim(),spotify:document.getElementById('songSpotify').value.trim(),youtube:document.getElementById('songYoutube').value.trim(),notes:document.getElementById('songNotes').value.trim()};
+  if(editingSongId){const idx=state.songs.findIndex(x=>x.id===editingSongId);if(idx>=0)state.songs[idx]=song;toast('Música atualizada.');}else{state.songs.unshift(song);toast('Música adicionada ao Repertório IBQN.');}
+  cancelSongForm();persist();renderSongsTable();if(activeServiceId)renderRepertoireBuilder();renderAdminSchedules();
+}
+function askDeleteSong(id){
+  const s=getSongById(id);if(!s)return;
+  openConfirm('Excluir música',`Deseja excluir "${s.title}" do repertório?`,()=>{
+    state.songs=state.songs.filter(x=>x.id!==id);
+    state.schedules.forEach(sc=>{if(sc.repertoire)['morning','night','single'].forEach(slot=>{sc.repertoire[slot]=(sc.repertoire[slot]||[]).filter(x=>x!==id);});if(sc.executedSongs)['morning','night','single'].forEach(slot=>{if(sc.executedSongs[slot])delete sc.executedSongs[slot][id];});});
+    ['morning','night','single'].forEach(slot=>{draftRepertoire[slot]=draftRepertoire[slot].filter(x=>x!==id);if(draftExecutedSongs[slot])delete draftExecutedSongs[slot][id];});
+    persist();renderSongsTable();if(activeServiceId)renderRepertoireBuilder();renderAdminSchedules();toast('Música excluída.');
+  },'Excluir','danger');
+}
+function renderSongsTable(){
+  const tbody=document.getElementById('songsTable');if(!tbody)return;
+  const q=(document.getElementById('songsSearchInput')?.value||'').trim().toLowerCase(),all=state.songs||[];
+  const sumEl=document.getElementById('songsCountSummary');if(sumEl)sumEl.textContent=`${all.length} músicas reunidas no Repertório IBQN.`;
+  const filtered=all.filter(s=>!q||[s.title,s.artist,s.key].filter(Boolean).join(' ').toLowerCase().includes(q));
+  tbody.innerHTML=filtered.length?filtered.map(s=>`<tr><td><strong>${esc(s.title)}</strong>${s.notes?`<div class="song-meta">${esc(s.notes)}</div>`:''}</td><td>${esc(s.artist||'—')}</td><td>${s.key?`<span class="song-key">${esc(s.key)}</span>`:'—'}</td><td style="white-space:nowrap"><a class="song-link" href="${letrasUrl(s)}" target="_blank" rel="noopener">Letra ↗</a><a class="song-link" href="${cifraUrl(s)}" target="_blank" rel="noopener">Cifra ↗</a><a class="song-link" href="${spotifyUrl(s)}" target="_blank" rel="noopener">${s.spotify?'Spotify ✓':'Spotify'} ↗</a><a class="song-link" href="${youtubeUrl(s)}" target="_blank" rel="noopener">YouTube ↗</a></td><td><div style="display:flex;gap:5px;flex-wrap:wrap"><button class="btn small secondary" onclick="editSong('${s.id}')">Editar</button><button class="btn small danger" onclick="askDeleteSong('${s.id}')">Excluir</button></div></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Nenhuma música encontrada.</td></tr>';
+}
+
+function quickAddSong(slot,songId){
+  if(isCurrentBuilderLocked()){toast('Escala publicada. Reverta para rascunho para alterar músicas.','warn');return;}
+  const svc=getServiceById(activeServiceId),isSun=isSundayService(svc),alertBanner=document.getElementById('builderRepAlertBanner');
+  if(isSun&&(slot==='morning'||slot==='night')){
+    const other=slot==='morning'?'night':'morning';
+    if((draftRepertoire[other]||[]).includes(songId)){
+      const msg=`Bloqueado: "${getSongById(songId)?.title||songId}" já está alocada no turno ${other==='morning'?'Manhã (10h)':'Noite (19h)'} deste domingo.`;
+      if(alertBanner){alertBanner.classList.remove('hidden');alertBanner.textContent='⛔ '+msg;}
+      toast(msg,'danger');return;
+    }
+  }
+  if(draftRepertoire[slot].includes(songId)){toast('Música já adicionada nesta lista.','warn');return;}
+  draftRepertoire[slot].push(songId);
+  draftExecutedSongs[slot]=draftExecutedSongs[slot]||{};
+  if(!draftExecutedSongs[slot][songId])draftExecutedSongs[slot][songId]='';
+
+  const monthPrefix=svc&&svc.date?svc.date.slice(0,7):'';
+  let monthHits=0;
+  if(monthPrefix){
+    state.schedules.forEach(sc=>{
+      if(sc.id===editingScheduleId||!sc.date||!sc.date.startsWith(monthPrefix))return;
+      const rep=sc.repertoire||{};
+      if((rep.morning||[]).includes(songId)||(rep.night||[]).includes(songId)||(rep.single||[]).includes(songId))monthHits++;
+    });
+    const inDraftOther=(slot==='morning'?draftRepertoire.night:slot==='night'?draftRepertoire.morning:[]).includes(songId);
+    if(inDraftOther)monthHits++;
+  }
+  if(monthHits>0&&alertBanner){
+    const warnMsg=`Aviso (não bloqueante): "${getSongById(songId)?.title||songId}" já foi alocada em outro culto/turno do mesmo mês (${monthPrefix}).`;
+    alertBanner.classList.remove('hidden');alertBanner.textContent='⚠️ '+warnMsg;
+    toast(warnMsg,'warn');
+  } else if(alertBanner){alertBanner.classList.add('hidden');alertBanner.textContent='';}
+  renderRepertoireBuilder();
+}
+function removeSongFromDraft(slot,songId){if(isCurrentBuilderLocked())return;draftRepertoire[slot]=draftRepertoire[slot].filter(id=>id!==songId);if(draftExecutedSongs[slot])delete draftExecutedSongs[slot][songId];renderRepertoireBuilder();}
+function moveSongInDraft(slot,idx,dir){if(isCurrentBuilderLocked())return;const arr=draftRepertoire[slot],next=idx+dir;if(next<0||next>=arr.length)return;[arr[idx],arr[next]]=[arr[next],arr[idx]];renderRepertoireBuilder();}
+function setDraftExecutedSong(slot,songId,val){draftExecutedSongs[slot]=draftExecutedSongs[slot]||{};draftExecutedSongs[slot][songId]=(val==='S'||val==='N')?val:'';renderRepertoireBuilder();}
+function setSavedExecutedSong(scheduleId,slot,songId,val){const s=state.schedules.find(x=>x.id===scheduleId);if(!s)return;s.executedSongs=s.executedSongs||{morning:{},night:{},single:{}};s.executedSongs[slot]=s.executedSongs[slot]||{};s.executedSongs[slot][songId]=(val==='S'||val==='N')?val:'';persist();renderAdminSchedules();}
+function renderExecutedSNControls(slot,songId,val,isDraft,scheduleId){
+  const cur=val==='S'||val==='N'?val:'';
+  const onS=isDraft?`setDraftExecutedSong('${slot}','${songId}','S')`:`setSavedExecutedSong('${esc(scheduleId)}','${slot}','${songId}','S')`;
+  const onN=isDraft?`setDraftExecutedSong('${slot}','${songId}','N')`:`setSavedExecutedSong('${esc(scheduleId)}','${slot}','${songId}','N')`;
+  const onP=isDraft?`setDraftExecutedSong('${slot}','${songId}','')`:`setSavedExecutedSong('${esc(scheduleId)}','${slot}','${songId}','')`;
+  return `<div class="sn-group" title="Música executada (ADM)"><span class="muted" style="font-size:10.5px;font-weight:700">Exec:</span><button type="button" class="sn-btn ${cur==='S'?'is-s':''}" onclick="${onS}">S</button><button type="button" class="sn-btn ${cur==='N'?'is-n':''}" onclick="${onN}">N</button><button type="button" class="sn-btn ${cur===''?'is-p':''}" onclick="${onP}">—</button></div>`;
+}
+
+function renderRepertoireBuilder(){
+  const container=document.getElementById('schedRepertoireBuilder'),hint=document.getElementById('repHint');if(!container)return;
+  const svc=getServiceById(activeServiceId),locked=isCurrentBuilderLocked(),isSun=isSundayService(svc),shiftBar=document.getElementById('sundayShiftBar');
+  if(shiftBar){shiftBar.classList.toggle('hidden',!isSun);if(isSun){document.getElementById('shiftBtnMorning').classList.toggle('active',sundaySongShift==='morning');document.getElementById('shiftBtnNight').classList.toggle('active',sundaySongShift==='night');document.getElementById('sundayShiftCounts').textContent=`Manhã: ${(draftRepertoire.morning||[]).length} · Noite: ${(draftRepertoire.night||[]).length}`;}}
+  const activeShiftLabel=sundaySongShift==='night'?'Noite (19h)':'Manhã (10h)';
+  hint.textContent=isSun?`Domingo: música na Manhã (10h) não pode ir para a Noite (19h) no mesmo dia. Turno ativo: ${activeShiftLabel}.`:'Clique em + Adicionar para montar a ordem das músicas.';
+  const q=(document.getElementById('pickerSearch')?.value||'').trim().toLowerCase();
+  const options=(state.songs||[]).filter(s=>!q||[s.title,s.artist,s.key].filter(Boolean).join(' ').toLowerCase().includes(q));
+  const otherShift=sundaySongShift==='morning'?'night':'morning',otherShiftLabel=otherShift==='night'?'Noite':'Manhã';
+  const pickerHtml=`<div class="picker-list">${options.length?options.map(s=>{
+    const inMorning=draftRepertoire.morning.includes(s.id),inNight=draftRepertoire.night.includes(s.id);
+    const activeBlocked=(sundaySongShift==='morning'&&inNight)||(sundaySongShift==='night'&&inMorning);
+    const otherBlocked=(otherShift==='morning'&&inNight)||(otherShift==='night'&&inMorning);
+    return `<div class="picker-row"><div><strong>${esc(s.title)}</strong>${s.key?`<span class="song-key">${esc(s.key)}</span>`:''}<div class="song-meta">${esc(s.artist||'')}</div></div><div class="picker-actions">${isSun?`<button type="button" class="btn small" onclick="quickAddSong('${sundaySongShift}','${s.id}')" ${locked||activeBlocked?'disabled':''}>${activeBlocked?(sundaySongShift==='morning'?'Já na Noite':'Já na Manhã'):`+ ${activeShiftLabel.split(' ')[0]}`}</button><button type="button" class="btn small outline" onclick="quickAddSong('${otherShift}','${s.id}')" ${locked||otherBlocked?'disabled':''}>${otherBlocked?(otherShift==='morning'?'Já na Noite':'Já na Manhã'):`+ ${otherShiftLabel}`}</button>`:`<button type="button" class="btn small" onclick="quickAddSong('single','${s.id}')" ${locked?'disabled':''}>+ Adicionar</button>`}</div></div>`;
+  }).join(''):'<div class="empty">Nenhuma música encontrada.</div>'}</div>`;
+
+  const renderBox=(slot,title)=>{
+    const ids=draftRepertoire[slot]||[],execMap=draftExecutedSongs[slot]||{};
+    const itemsHtml=ids.length?ids.map((id,idx)=>{const s=getSongById(id);if(!s)return '';return `<div class="song-item"><div><strong>${idx+1}. ${esc(s.title)}</strong>${s.key?`<span class="song-key">${esc(s.key)}</span>`:''}<div class="song-meta">${esc(s.artist||'')}</div></div><div class="song-actions">${renderExecutedSNControls(slot,id,execMap[id],true,'')}<button type="button" class="icon-btn" onclick="moveSongInDraft('${slot}',${idx},-1)" ${locked||idx===0?'disabled':''}>↑</button><button type="button" class="icon-btn" onclick="moveSongInDraft('${slot}',${idx},1)" ${locked||idx===ids.length-1?'disabled':''}>↓</button><button type="button" class="remove-x" onclick="removeSongFromDraft('${slot}','${id}')" ${locked?'disabled':''}>✕</button></div></div>`;}).join(''):'<div class="muted" style="font-size:12px">Nenhuma música adicionada.</div>';
+    return `<div class="rep-box"><div class="rep-box-title">${title} (${ids.length})</div>${itemsHtml}</div>`;
+  };
+  container.innerHTML=pickerHtml+`<div class="${isSun?'rep-grid':'rep-grid single'}">${isSun?renderBox('morning','Manhã (10h)')+renderBox('night','Noite (19h)'):renderBox('single','Repertório do culto')}</div>`;
+}
+
+function renderScheduleRepertoireDisplay(s,svc,options={}){
+  const showAdmin=Boolean(options.isAdmin),rep=s.repertoire||{},exec=s.executedSongs||{},isSun=isSundayService(svc);
+  const fmtList=(ids,slot)=>{
+    const valid=(ids||[]).map(getSongById).filter(Boolean);if(!valid.length)return '<div class="muted" style="font-size:12px">Não definido</div>';
+    const slotExec=exec[slot]||{};
+    return valid.map((song,i)=>`<div class="song-item"><div><strong>${i+1}. ${esc(song.title)}</strong>${song.key?`<span class="song-key">${esc(song.key)}</span>`:''}${song.artist?`<span class="song-meta"> · ${esc(song.artist)}</span>`:''}</div>${showAdmin?renderExecutedSNControls(slot,song.id,slotExec[song.id],false,s.id):''}</div>`).join('');
+  };
+  if(isSun){if(!(rep.morning||[]).length&&!(rep.night||[]).length)return '';return `<div class="rep-grid" style="margin-top:10px"><div class="rep-box"><div class="rep-box-title">🎵 Repertório — Manhã (10h)</div>${fmtList(rep.morning,'morning')}</div><div class="rep-box"><div class="rep-box-title">🎵 Repertório — Noite (19h)</div>${fmtList(rep.night,'night')}</div></div>`;}
+  if(!(rep.single||[]).length)return '';
+  return `<div class="rep-grid single" style="margin-top:10px"><div class="rep-box"><div class="rep-box-title">🎵 Repertório do culto</div>${fmtList(rep.single,'single')}</div></div>`;
+}
+
+/* ==================== MODO ENSAIO (ACCORDION EXCLUSIVO) ==================== */
+function renderRehearsalAccordionContent(primaryScheduleId){
+  const container=document.getElementById('rehearsalContent');if(!container)return;
+  const ordered=sortSchedules(state.schedules||[]);
+  if(!ordered.length){container.innerHTML='<div class="empty">Nenhuma escala disponível para o Modo Ensaio.</div>';return;}
+  if(openRehearsalScheduleId&&!ordered.some(sc=>sc.id===openRehearsalScheduleId))openRehearsalScheduleId=null;
+  container.innerHTML=ordered.map(s=>{
+    const svc=getServiceById(s.serviceId),title=svc?`${svc.name} — ${formatDateBR(svc.date)} (${getDayOfWeekName(svc.date)})`:`Culto — ${formatDateBR(s.date)}`,isOpen=openRehearsalScheduleId===s.id,isCurrent=s.id===primaryScheduleId,rep=s.repertoire||{},isSun=isSundayService(svc);
+    const renderSection=(secTitle,ids)=>{
+      const valid=(ids||[]).map(getSongById).filter(Boolean);
+      if(!valid.length)return `<h4 style="margin:10px 0 4px;font-size:13.5px;color:var(--navy)">${secTitle}</h4><div class="muted">Nenhuma música atribuída.</div>`;
+      return `<h4 style="margin:10px 0 4px;font-size:13.5px;color:var(--navy)">${secTitle} (${valid.length})</h4>`+valid.map((song,i)=>`<div class="rehearsal-card"><div class="rehearsal-head"><div><strong>${i+1}. ${esc(song.title)}</strong>${song.key?`<span class="song-key">Tom: ${esc(song.key)}</span>`:''}<div class="song-meta">${esc(song.artist||'Artista não informado')}${song.notes?' · '+esc(song.notes):''}</div></div><span class="badge listibqn">Repertório IBQN</span></div><div class="rehearsal-links"><a class="btn small outline" href="${letrasUrl(song)}" target="_blank" rel="noopener">Abrir Letra ↗</a><a class="btn small outline" href="${cifraUrl(song)}" target="_blank" rel="noopener">Abrir Cifra ↗</a><a class="btn small whatsapp" href="${spotifyUrl(song)}" target="_blank" rel="noopener">Spotify ↗</a><a class="btn small" href="${youtubeUrl(song)}" target="_blank" rel="noopener">Ouvir / Vídeo (YouTube) ↗</a></div></div>`).join('');
+    };
+    return `<div class="rehearsal-acc-card ${isOpen?'is-open':''}"><button type="button" class="rehearsal-acc-summary" onclick="toggleRehearsalSchedule('${s.id}','${esc(primaryScheduleId||'')}')" aria-expanded="${isOpen}"><div class="rehearsal-acc-title"><span>${esc(title)}</span>${isCurrent?'<span class="badge open">Selecionado</span>':''}</div><span class="rehearsal-acc-chevron" aria-hidden="true">▼</span></button>${isOpen?`<div class="rehearsal-acc-body">${isSun?renderSection('Manhã (10h)',rep.morning)+renderSection('Noite (19h)',rep.night):renderSection('Ordem do culto',rep.single)}</div>`:''}</div>`;
+  }).join('');
+}
+function toggleRehearsalSchedule(scheduleId,primaryScheduleId){openRehearsalScheduleId=openRehearsalScheduleId===scheduleId?null:scheduleId;renderRehearsalAccordionContent(primaryScheduleId);}
+function openRehearsal(scheduleId,startCollapsed=false){const s=state.schedules.find(x=>x.id===scheduleId);if(!s)return;document.getElementById('rehearsalTitle').textContent='Modo Ensaio';document.getElementById('rehearsalSubtitle').textContent='Clique no título de um culto para expandir ou recolher o repertório.';openRehearsalScheduleId=startCollapsed?null:s.id;renderRehearsalAccordionContent(s.id);document.getElementById('rehearsalModal').classList.remove('hidden');}
+function closeRehearsal(){openRehearsalScheduleId=null;document.getElementById('rehearsalModal').classList.add('hidden');}
+
+/* ==================== WHATSAPP & CSV (EXCLUSIVO ADM) ==================== */
+async function copyTextToClipboard(text){
+  if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch(e){}}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){ok=false;}document.body.removeChild(ta);return ok;
+}
+function buildRehearsalShareLink(scheduleId){
+  try{const u=new URL(window.location.href);if(u.protocol==='http:'||u.protocol==='https:'){u.searchParams.set('ensaio',scheduleId);return u.toString();}}catch(e){}
+  return `?ensaio=${encodeURIComponent(scheduleId)}`;
+}
+async function copyScheduleWhatsApp(id){
+  const s=state.schedules.find(x=>x.id===id);if(!s)return;
+  const svc=getServiceById(s.serviceId),allocs=s.allocations||[];
+  const vocals=allocs.filter(a=>isVocalRole(a.role)).map(a=>`• ${getMemberByCode(a.code)?.name||a.code} (${a.role})`);
+  const insts=allocs.filter(a=>!isVocalRole(a.role)).map(a=>`• ${getMemberByCode(a.code)?.name||a.code} (${a.role})`);
+  const lines=[`🎵 *IBQN — Ministério de Louvor*`,`📅 *${svc?svc.name:'Culto'}* — ${formatDateBR(s.date)} (${getDayOfWeekName(s.date)})`,svc?.timeLabel?`⏰ Horário: ${svc.timeLabel}`:'','🎤 *Equipe Vocal:*',vocals.length?vocals.join('\n'):'• A definir','','🎸 *Equipe Instrumental:*',insts.length?insts.join('\n'):'• A definir'];
+  const rep=s.repertoire||{},fmtSong=(sid,i)=>{const sg=getSongById(sid);return sg?`${i+1}. ${sg.title}${sg.key?' ('+sg.key+')':''}${sg.artist?' - '+sg.artist:''}`:'';};
+  if(isSundayService(svc)){const m=(rep.morning||[]).map(fmtSong).filter(Boolean),n=(rep.night||[]).map(fmtSong).filter(Boolean);if(m.length)lines.push('','🎼 *Repertório — Manhã (10h):*',m.join('\n'));if(n.length)lines.push('','🎼 *Repertório — Noite (19h):*',n.join('\n'));}
+  else{const sg=(rep.single||[]).map(fmtSong).filter(Boolean);if(sg.length)lines.push('','🎼 *Repertório:*',sg.join('\n'));}
+  if(s.obs)lines.push('','📝 *Observação:* '+s.obs);
+  lines.push('',`🎸 *Modo Ensaio:* ${buildRehearsalShareLink(s.id)}`);
+  const ok=await copyTextToClipboard(lines.filter((l,i)=>!(l===''&&i===2)).join('\n'));
+  toast(ok?'Escala e link do Modo Ensaio copiados para o WhatsApp!':'Não foi possível copiar automaticamente.','warn');
+}
+function downloadCSV(rows,filename){
+  const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x||'').replace(/\r?\n/g,' ').replaceAll('"','""')+'"').join(';')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);toast('Arquivo CSV gerado.');
+}
+function exportPublishedSchedulesCSV(){
+  const pub=sortSchedules(state.schedules.filter(s=>s.status==='published'));if(!pub.length){toast('Não há escalas publicadas para exportar.','warn');return;}
+  const rows=[['Data','Dia da Semana','Culto','Horário','Tipo','Equipe Vocal','Equipe Instrumental','Presença (S/N/Tipo)','Repertório','Execução (S/N)','Observação','Link Modo Ensaio']];
+  pub.forEach(s=>{
+    const svc=getServiceById(s.serviceId),allocs=s.allocations||[],att=s.attendance||{};
+    const vocals=allocs.filter(a=>isVocalRole(a.role)).map(a=>`${getMemberByCode(a.code)?.name||a.code} (${a.role})`).join(' | ');
+    const insts=allocs.filter(a=>!isVocalRole(a.role)).map(a=>`${getMemberByCode(a.code)?.name||a.code} (${a.role})`).join(' | ');
+    const attStr=allocs.map(a=>{const r=att[`${a.code}:${a.role}`]||{};const st=r.answer||'—';return `${getMemberByCode(a.code)?.name||a.code}=${st}`;}).join(' | ');
+    const rep=s.repertoire||{},ex=s.executedSongs||{};
+    const repStr=isSundayService(svc)?`Manhã: ${(rep.morning||[]).map(id=>getSongById(id)?.title).filter(Boolean).join(', ')||'—'} / Noite: ${(rep.night||[]).map(id=>getSongById(id)?.title).filter(Boolean).join(', ')||'—'}`:((rep.single||[]).map(id=>getSongById(id)?.title).filter(Boolean).join(', ')||'—');
+    const fmtEx=slot=>Object.entries(ex[slot]||{}).filter(([,v])=>v==='S'||v==='N').map(([id,v])=>`${getSongById(id)?.title||id}:${v}`).join(', ')||'—';
+    const execStr=isSundayService(svc)?`Manhã: ${fmtEx('morning')} / Noite: ${fmtEx('night')}`:fmtEx('single');
+    rows.push([formatDateBR(s.date),getDayOfWeekName(s.date),svc?svc.name:'Culto',svc?svc.timeLabel:'',svc?.type==='special'?'Especial':'Regular',vocals||'—',insts||'—',attStr||'—',repStr,execStr,s.obs||'',buildRehearsalShareLink(s.id)]);
+  });
+  downloadCSV(rows,'IBQN_escalas_publicadas_2027.csv');
+}
+
+function toggleMemberSchedule(id){openMemberScheduleId=openMemberScheduleId===id?null:id;renderMemberSchedules();}
+function renderMemberSchedules(){
+  const el=document.getElementById('memberPublishedSchedules');if(!activeMember){el.innerHTML='';return;}
+  const list=sortSchedules(state.schedules.filter(s=>s.status==='published'&&(s.allocations||[]).some(a=>a.code===activeMember.code)));
+  if(!list.length){el.innerHTML='<div class="empty">Nenhuma escala publicada com o seu código até o momento.</div>';return;}
+  if(openMemberScheduleId&&!list.some(s=>s.id===openMemberScheduleId))openMemberScheduleId=null;
+  el.innerHTML=list.map(s=>{
+    const svc=getServiceById(s.serviceId),title=svc?`${svc.name} — ${formatDateBR(svc.date)} (${getDayOfWeekName(svc.date)})`:`Culto — ${formatDateBR(s.date)}`,isSpec=svc&&svc.type==='special',isOpen=openMemberScheduleId===s.id,myRoles=(s.allocations||[]).filter(a=>a.code===activeMember.code).map(a=>a.role);
+    return `<div class="member-sched-card ${isOpen?'is-open':''}"><button type="button" class="member-sched-summary" onclick="toggleMemberSchedule('${s.id}')" aria-expanded="${isOpen}"><div class="member-sched-summary-left"><div class="member-sched-summary-title">${esc(title)}</div><div class="member-sched-summary-meta">${svc?.timeLabel?`<span>⏰ ${esc(svc.timeLabel)}</span>`:''}${myRoles.length?`<span class="badge open">${esc(myRoles.join(' + '))}</span>`:''}<span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span></div></div><span class="member-sched-chevron" aria-hidden="true">▼</span></button>${isOpen?`<div class="member-sched-body">${myRoles.length?`<div class="my-role-banner">Sua função nesta escala: ${esc(myRoles.join(' + '))}</div>`:''}${renderTeamColumnsHTML(s.allocations||[],{isAdmin:false})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:false})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions"><button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Abrir Modo Ensaio</button></div></div>`:''}</div>`;
+  }).join('');
+}
+
+function renderAdminSchedules(){
+  const el=document.getElementById('adminSchedulesList');if(!state.schedules.length){el.innerHTML='<div class="empty">Nenhuma escala criada até o momento.</div>';return;}
+  el.innerHTML=sortSchedules(state.schedules).map(s=>{
+    const svc=getServiceById(s.serviceId),title=svc?`${svc.name} — ${formatDateBR(svc.date)} (${getDayOfWeekName(svc.date)})`:`Culto — ${formatDateBR(s.date)}`,isSpec=svc&&svc.type==='special',isPub=s.status==='published',hasMembers=(s.allocations||[]).length>0;
+    const btns=isPub
+      ? `<button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Modo Ensaio</button><button class="btn small whatsapp" onclick="copyScheduleWhatsApp('${s.id}')">📋 Copiar para WhatsApp</button><button class="btn small warn" onclick="revertSchedule('${s.id}')">Reverter para rascunho</button><button class="btn small danger" onclick="askDeleteSchedule('${s.id}')">Excluir</button>`
+      : `<button class="btn small secondary" onclick="editSchedule('${s.id}')">Editar</button><button class="btn small rehearsal" onclick="openRehearsal('${s.id}')">🎸 Modo Ensaio</button><button class="btn small success" onclick="publishSchedule('${s.id}')" ${hasMembers?'':'disabled'}>Publicar</button><button class="btn small danger" onclick="askDeleteSchedule('${s.id}')">Excluir</button>`;
+    return `<div class="schedule-card"><div class="schedule-head"><div><div class="schedule-title">${esc(title)}</div>${svc?.timeLabel?`<div class="shift-pill">${esc(svc.timeLabel)}</div>`:''}</div><div class="card-badges"><span class="badge ${isSpec?'special':'regular'}">${isSpec?'Especial':'Regular'}</span><span class="badge ${isPub?'open':'warn'}">${isPub?'Publicada':'Rascunho'}</span></div></div>${renderTeamColumnsHTML(s.allocations||[],{isAdmin:true,scheduleId:s.id,attendance:s.attendance||{}})}${renderScheduleRepertoireDisplay(s,svc,{isAdmin:true})}${s.obs?`<div class="schedule-obs"><strong>Observação:</strong> ${esc(s.obs)}</div>`:''}<div class="actions">${btns}</div></div>`;
+  }).join('');
+}
+
+function renderParticipationsSummary(){
+  const tbody=document.getElementById('participationsSummaryTable');if(!tbody||!state)return;
+  const db=buildParticipationsDB();
+  tbody.innerHTML=db.summary.map(s=>`<tr><td><code>${esc(s.code)}</code></td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.area)}</td><td>${s.total_escalas}</td><td><span class="badge open">${s.cumpridas}</span></td><td><span class="badge unavail">${s.nao_cumpridas}</span></td><td><span class="badge closed">${s.pendentes}</span></td><td><strong>${s.taxa_cumprimento_pct}%</strong></td></tr>`).join('');
+}
+
+function renderMembersTable(){
+  const area=document.getElementById('membersAreaFilter')?.value||'Todos',q=(document.getElementById('membersSearchInput')?.value||'').trim().toLowerCase();
+  const list=state.members.filter(m=>{if(area!=='Todos'&&m.area!==area)return false;if(!q)return true;return [m.name,m.code,m.area,m.voice,...(m.instruments||[]),m.other].filter(Boolean).join(' ').toLowerCase().includes(q);});
+  document.getElementById('membersTable').innerHTML=list.length?list.map(m=>{const skills=[m.voice,...(m.instruments||[]),m.other].filter(Boolean);return `<tr><td><strong>${esc(m.name)}</strong></td><td>${esc(m.code)}</td><td>${esc(m.area)}</td><td>${esc(skills.join(' · ')||'—')}</td><td>${esc(m.phone)}</td></tr>`;}).join(''):'<tr><td colspan="5" class="empty">Nenhum integrante encontrado.</td></tr>';
+}
+function renderAdmin(){
+  document.getElementById('monthAdminList').innerHTML=months.map(m=>`<div class="monthitem"><div><strong>${m}</strong><div class="muted">${state.open.includes(m)?'Recebendo respostas':'Bloqueado'}</div></div><button class="btn small ${state.open.includes(m)?'danger':'secondary'}" onclick="toggleMonth('${m}')">${state.open.includes(m)?'Fechar':'Liberar'}</button></div>`).join('');
+  renderMembersTable();renderSongsTable();
+  const prevSchedM=document.getElementById('schedMonth').value||'Janeiro';fillMonthSelect('schedMonth');document.getElementById('schedMonth').value=prevSchedM;
+  const prevRepM=document.getElementById('reportMonth').value||'Janeiro';fillMonthSelect('reportMonth');document.getElementById('reportMonth').value=prevRepM;
+  renderServicesGrid();renderAdminSchedules();renderParticipationsSummary();updateStats();renderReport();
+}
+function toggleMonth(m){state.open=state.open.includes(m)?state.open.filter(x=>x!==m):[...state.open,m];persist();renderAdmin();toast(m+(state.open.includes(m)?' liberado.':' fechado.'));}
+function updateStats(){
+  if(!state)return;
+  const e1=document.getElementById('statMembers');if(e1)e1.textContent=state.members.length;
+  const e2=document.getElementById('statMonths');if(e2)e2.textContent=state.open.length+'/12';
+  const e3=document.getElementById('statSongs');if(e3)e3.textContent=(state.songs||[]).length;
+  const e4=document.getElementById('memberOpenCount');if(e4)e4.textContent=state.open.length+'/12';
+}
+function renderReport(){
+  const m=document.getElementById('reportMonth').value||'Janeiro',area=document.getElementById('reportArea').value,servicesMap=new Map(getAllServicesForMonth(m).map(s=>[s.id,s])),rows=[];
+  Object.entries(state.answers).forEach(([k,v])=>{const [code,serviceId]=k.split('|'),svc=servicesMap.get(serviceId),mem=getMemberByCode(code);if(svc&&mem&&(area==='Todos'||mem.area===area))rows.push({name:mem.name,date:svc.date,svcName:svc.name,value:v});});
+  rows.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
+  document.getElementById('reportTable').innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${formatDateBR(r.date)}</td><td>${esc(r.svcName)}</td><td>${availBadgeSimple(r.value)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">Nenhuma resposta registrada.</td></tr>';
+}
+function exportCSV(){
+  const rows=[['Integrante','Código','Área','Mês','Data','Culto','Horário','Tipo','Disponibilidade']];
+  Object.entries(state.answers).forEach(([k,v])=>{const [code,serviceId]=k.split('|'),svc=getServiceById(serviceId),mem=getMemberByCode(code);if(mem&&svc)rows.push([mem.name,code,mem.area,getMonthNameFromISO(svc.date),formatDateBR(svc.date),svc.name,svc.timeLabel,svc.type==='special'?'Especial':'Regular',v]);});
+  downloadCSV(rows,'IBQN_disponibilidades_2027.csv');
+}
+function askResetDemo(){openConfirm('Limpar base de testes','Isso apagará todos os dados salvos no navegador e deixará integrantes, disponibilidades, cultos especiais e escalas vazios.',()=>{try{if(window.localStorage){['ibqn_escalas_2027_auth_v19','ibqn_escalas_2027_auth_v18','ibqn_escalas_2027_demo_v14','ibqn_escalas_2027_demo_v13','ibqn_escalas_2027_demo_v11','ibqn_escalas_2027_demo_v10','ibqn_escalas_2027_demo_v9','ibqn_participacoes_db_v1'].forEach(k=>window.localStorage.removeItem(k));}}catch(e){}state=seed();activeMember=null;openMemberScheduleId=null;openRehearsalScheduleId=null;pending={};closeBuilder();cancelSpecialServiceForm();cancelSongForm();persist();renderAdmin();showMemberHome();toast('Base zerada para testes.');},'Limpar tudo','danger');}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+initTheme();
+load();
+adminAuthenticated = hasAdminSession();
+fillMonthSelect('memberMonth');
+fillMonthSelect('reportMonth');
+fillMonthSelect('schedMonth');
+updateStats();
+(function checkRehearsalQueryParam(){
+  try{
+    const params=new URLSearchParams(window.location.search);
+    const ensaioId=params.get('ensaio');
+    if(ensaioId&&state.schedules.some(s=>s.id===ensaioId))openRehearsal(ensaioId,true);
+  }catch(e){}
+})();
+applyMemberOnlyMode();
+window.addEventListener('hashchange', applyMemberOnlyMode);
+document.addEventListener('DOMContentLoaded', applyMemberOnlyMode);
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if (!document.getElementById('confirmModal')?.classList.contains('hidden')) closeConfirm();
+  else if (!document.getElementById('rehearsalModal')?.classList.contains('hidden')) closeRehearsal();
+  else if (!document.getElementById('adminAuthModal')?.classList.contains('hidden')) closeAdminAuthModal();
+});
+</script>
+
+<div id="v17PreviewPill" style="position:fixed;right:12px;bottom:12px;z-index:55;background:rgba(16,44,89,.92);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.22);display:flex;align-items:center;gap:8px;">
+  <span>Auth v19 · Prod</span>
+  <button type="button" onclick="askResetDemo()" style="border:0;background:#ffe600;color:#102c59;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:800;cursor:pointer;">Reset</button>
+</div>
+</body>
+</html>
